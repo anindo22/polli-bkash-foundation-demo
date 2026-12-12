@@ -561,7 +561,7 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
             <div class="kpi"><span data-i="activeLoans"></span><b id="aLoans"></b><small data-i="loansNote"></small></div>
           </div>
           <div class="card"><h3 data-i="recentPay"></h3>
-            <div class="tbl-wrap"><table><thead><tr><th data-i="thMember"></th><th data-i="thMethod"></th><th data-i="thAmount"></th><th data-i="thStatus"></th></tr></thead>
+            <div class="tbl-wrap"><table><thead><tr><th data-i="thMember"></th><th data-i="thMethod"></th><th data-i="thAmount"></th><th data-i="thStatus"></th><th></th></tr></thead>
             <tbody id="recentBody"></tbody></table></div></div>
         </section>
 
@@ -663,6 +663,9 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
                 <option value="Nagad">Nagad</option>
               </select></div>
             <button class="btn ghost small" id="accReset" data-i="accReset"></button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+            <button class="btn amber small" id="allExcelBtn" data-i="allExcel"></button>
           </div>
           <div class="acc-tabs" id="accTabs"></div>
           <div id="accBody"></div>
@@ -800,7 +803,8 @@ thMember:"সদস্য",thBranch:"শাখা",thLoan:"ঋণ",thLoanType:"�
 thAction:"কার্যক্রম",thOverdueWeeks:"বকেয়া কিস্তি",thOverdueAmt:"বকেয়া পরিমাণ",
 thDisbursed:"বিতরণ",thCollected:"আদায়",thStaff:"কর্মী",thRole:"পদবি",thPermission:"ক্ষমতা",
 stPaid:"পরিশোধিত",stPending:"যাচাই চলছে",stDue:"বাকি",stOverdue:"মেয়াদোত্তীর্ণ",stApproved:"অনুমোদিত",stRejected:"বাতিল",stCash:"নগদ (কেন্দ্রে)",
-receipt:"রসিদ",receiptTitle:"পেমেন্ট রসিদ",receiptDownload:"রসিদ ডাউনলোড",close:"বন্ধ করুন",
+receipt:"রসিদ",receiptTitle:"পেমেন্ট রসিদ",receiptDownload:"রসিদ ডাউনলোড (PDF)",close:"বন্ধ করুন",
+moneyReceipt:"টাকা প্রাপ্তি রসিদ",amountWords:"কথায়",memberSig:"সদস্যের স্বাক্ষর / টিপসই",
 receiptNo:"রসিদ নম্বর",memberWord:"সদস্যের নাম",
 adminTitle:"অ্যাডমিন প্যানেল",adminSub:"কর্মীদের জন্য — ডেমোতে ৬ জন নমুনা সদস্যের রেকর্ড দেখানো হচ্ছে",
 pDash:"ড্যাশবোর্ড",pMembers:"সদস্য",pLoans:"ঋণ বিতরণ",pCash:"নগদ আদায়",pPending:"অনলাইন পেমেন্ট যাচাই",
@@ -822,7 +826,7 @@ pendingEmpty:"যাচাইয়ের অপেক্ষায় কোন�
 overdueTitle:"বকেয়া ও মেয়াদোত্তীর্ণ ঋণের তালিকা",
 reportsTitle:"রিপোর্ট ও হিসাব",dailyReport:"দৈনিক আদায়",monthlyReport:"মাসিক আদায় (চলতি মাস)",
 monthlyNote:"সব শাখা মিলিয়ে",recoveryRate:"আদায়ের হার",recoveryNote:"নমুনা রেকর্ডের হিসাব",
-branchReport:"শাখা অনুযায়ী রিপোর্ট",downloadReport:"রিপোর্ট ডাউনলোড (CSV)",
+branchReport:"শাখা অনুযায়ী রিপোর্ট",downloadReport:"রিপোর্ট ডাউনলোড (Excel)",
 contentTitle:"ওয়েবসাইটের খবর ও গ্যালারি হালনাগাদ",addNews:"নতুন খবর/নোটিশ প্রকাশ",
 newsHeadline:"শিরোনাম",newsBody:"বিবরণ",publishBtn:"প্রকাশ করুন",
 galleryManage:"গ্যালারিতে ছবি যোগ",galleryCaption:"ছবির ক্যাপশন",addGalleryBtn:"গ্যালারিতে যোগ করুন",
@@ -840,7 +844,7 @@ nagadBalance:"নগদ (Nagad) ব্যালেন্স",totalOutstanding:"�
 totalSavingsLiab:"মোট সদস্য সঞ্চয় (দায়)",monthIncome:"চলতি মাসের আয়",monthExpense:"চলতি মাসের ব্যয়",
 overdueAmount:"মেয়াদোত্তীর্ণ বকেয়া পরিমাণ",periodSummary:"নির্বাচিত সময়ের সারসংক্ষেপ",
 periodCollection:"সময়ের মোট আদায়",periodDisburse:"সময়ের মোট বিতরণ",periodExpense:"সময়ের মোট ব্যয়",
-printBtn:"প্রিন্ট",csvBtn:"CSV ডাউনলোড",printHint:"প্রিন্ট করতে ব্রাউজারের মেনু থেকে Print বেছে নিন (Ctrl/Cmd+P)।",
+printBtn:"প্রিন্ট",excelBtn:"এক্সেল ডাউনলোড",allExcel:"সব রিপোর্ট এক্সেলে ডাউনলোড",printHint:"প্রিন্ট করতে ব্রাউজারের মেনু থেকে Print বেছে নিন (Ctrl/Cmd+P)।",
 thCentre:"শাখা / কেন্দ্র",thPrincipal:"আসল",thChargeAmt:"সার্ভিস চার্জ",thSavingsDep:"সঞ্চয় জমা",
 thTotal:"মোট",thReceivedBy:"আদায়কারী",thDisburseDate:"বিতরণের তারিখ",thTermWeeks:"মেয়াদ (সপ্তাহ)",
 thPaidAmt:"পরিশোধিত",thNextDate:"পরবর্তী কিস্তির তারিখ",thOpening:"প্রারম্ভিক জের",
@@ -848,7 +852,7 @@ thDeposits:"জমা",thWithdrawals:"উত্তোলন",thBalance:"জে�
 thHead:"খাত",thVoucher:"ভাউচার নং",thReceipt:"প্রাপ্তি",thPayment:"পরিশোধ",
 thDescription:"বিবরণ",thLoanBalance:"ঋণের জের",thSavingsBalance:"সঞ্চয়ের জের",
 dayTotal:"দিনের মোট",grandTotal:"সর্বমোট",showingRows:"টি রেকর্ডের মধ্যে প্রথম",
-rowsWord:"টি দেখানো হচ্ছে — পুরোটা CSV-তে পাওয়া যাবে।",noRecords:"নির্বাচিত সময়ে কোনো রেকর্ড নেই।",
+rowsWord:"টি দেখানো হচ্ছে — পুরোটা এক্সেল ফাইলে পাওয়া যাবে।",noRecords:"নির্বাচিত সময়ে কোনো রেকর্ড নেই।",
 incomeWord:"আয়",expenseWord:"ব্যয়",netSurplus:"নিট উদ্বৃত্ত",netDeficit:"নিট ঘাটতি",
 incServiceCharge:"সার্ভিস চার্জ আয়",incAdmission:"ভর্তি ফি",incForm:"ফরম ফি",
 incTraining:"প্রশিক্ষণ ফি",incOther:"অন্যান্য আয় / অনুদান",
@@ -872,6 +876,10 @@ fDate:"তারিখ",fHead:"খরচের খাত",fAmount:"পরিম�
 fVoucher:"ভাউচার নং (খালি রাখলে স্বয়ংক্রিয়)",fNote:"নোট",addExpenseBtn:"খরচ যোগ করুন",
 recentExpenses:"সাম্প্রতিক খরচের এন্ট্রি",toastExpense:"খরচ যোগ হয়েছে — হিসাব হালনাগাদ হয়েছে।",
 accAsOf:"হিসাবের তারিখ",accPeriod:"সময়কাল",centreWord:"কেন্দ্র",
+thTotalPayable:"মোট পরিশোধযোগ্য",thScheduled:"নির্ধারিত আদায়",thCollectedDue:"আদায় (নির্ধারিতের বিপরীতে)",
+thLoanChange:"ঋণের পরিবর্তন",thSavingsChange:"সঞ্চয়ের পরিবর্তন",liquidTotal:"মোট তরল অর্থ (নগদ+ব্যাংক+মোবাইল)",
+monthNet:"চলতি মাসের নিট উদ্বৃত্ত/ঘাটতি",trialDiff:"পার্থক্য (সম্পদ − দায়)",trialCheck:"হিসাব মিলেছে কিনা",
+trialCheckOk:"✓ মিলেছে",trialCheckBad:"✗ মেলেনি",
 footerAbout:"২০১৬ সাল থেকে কুমিল্লা জেলায় ক্ষুদ্র ঋণ ও সামাজিক সেবা দিয়ে আসা একটি অলাভজনক প্রতিষ্ঠান।",
 regLine:"নিবন্ধন: সমাজসেবা অধিদপ্তর, কুমিল্লা (নমুনা নম্বর — ডেমো)",
 headOffice:"প্রধান কার্যালয়",
@@ -948,7 +956,8 @@ thMember:"Member",thBranch:"Branch",thLoan:"Loan",thLoanType:"Loan type",thWeekl
 thAction:"Action",thOverdueWeeks:"Overdue weeks",thOverdueAmt:"Overdue amount",
 thDisbursed:"Disbursed",thCollected:"Collected",thStaff:"Staff",thRole:"Role",thPermission:"Permission",
 stPaid:"Paid",stPending:"Pending verification",stDue:"Due",stOverdue:"Overdue",stApproved:"Approved",stRejected:"Rejected",stCash:"Cash (at centre)",
-receipt:"Receipt",receiptTitle:"Payment receipt",receiptDownload:"Download receipt",close:"Close",
+receipt:"Receipt",receiptTitle:"Payment receipt",receiptDownload:"Download receipt (PDF)",close:"Close",
+moneyReceipt:"Money Receipt",amountWords:"In words",memberSig:"Member signature / thumbprint",
 receiptNo:"Receipt no.",memberWord:"Member name",
 adminTitle:"Admin panel",adminSub:"For staff — the demo shows records of 6 sample members",
 pDash:"Dashboard",pMembers:"Members",pLoans:"Loan disbursement",pCash:"Cash collection",pPending:"Verify online payments",
@@ -970,7 +979,7 @@ pendingEmpty:"No payments waiting for verification.",approve:"Approve",reject:"R
 overdueTitle:"Overdue loans list",
 reportsTitle:"Reports & accounts",dailyReport:"Daily collection",monthlyReport:"Monthly collection (this month)",
 monthlyNote:"All branches",recoveryRate:"Recovery rate",recoveryNote:"Based on sample records",
-branchReport:"Branch-wise report",downloadReport:"Download report (CSV)",
+branchReport:"Branch-wise report",downloadReport:"Download report (Excel)",
 contentTitle:"Update website news & gallery",addNews:"Publish news/notice",
 newsHeadline:"Headline",newsBody:"Details",publishBtn:"Publish",
 galleryManage:"Add gallery photo",galleryCaption:"Photo caption",addGalleryBtn:"Add to gallery",
@@ -988,7 +997,7 @@ nagadBalance:"Nagad balance",totalOutstanding:"Total loan outstanding (with char
 totalSavingsLiab:"Total member savings (liability)",monthIncome:"This month's income",monthExpense:"This month's expense",
 overdueAmount:"Overdue amount",periodSummary:"Selected period summary",
 periodCollection:"Collection in period",periodDisburse:"Disbursement in period",periodExpense:"Expense in period",
-printBtn:"Print",csvBtn:"Download CSV",printHint:"To print, choose Print from your browser menu (Ctrl/Cmd+P).",
+printBtn:"Print",excelBtn:"Download Excel",allExcel:"Download all reports in Excel",printHint:"To print, choose Print from your browser menu (Ctrl/Cmd+P).",
 thCentre:"Branch / Centre",thPrincipal:"Principal",thChargeAmt:"Service charge",thSavingsDep:"Savings deposit",
 thTotal:"Total",thReceivedBy:"Received by",thDisburseDate:"Disbursement date",thTermWeeks:"Term (weeks)",
 thPaidAmt:"Paid",thNextDate:"Next installment date",thOpening:"Opening balance",
@@ -996,7 +1005,7 @@ thDeposits:"Deposits",thWithdrawals:"Withdrawals",thBalance:"Balance",
 thHead:"Head",thVoucher:"Voucher no.",thReceipt:"Receipt",thPayment:"Payment",
 thDescription:"Description",thLoanBalance:"Loan balance",thSavingsBalance:"Savings balance",
 dayTotal:"Day total",grandTotal:"Grand total",showingRows:"Showing first",
-rowsWord:"records — full list is in the CSV.",noRecords:"No records in the selected period.",
+rowsWord:"records — full list is in the Excel file.",noRecords:"No records in the selected period.",
 incomeWord:"Income",expenseWord:"Expense",netSurplus:"Net surplus",netDeficit:"Net deficit",
 incServiceCharge:"Service charge income",incAdmission:"Admission fees",incForm:"Form fees",
 incTraining:"Training fees",incOther:"Other income / donations",
@@ -1020,6 +1029,10 @@ fDate:"Date",fHead:"Expense head",fAmount:"Amount (৳)",fPaidFrom:"Paid from",
 fVoucher:"Voucher no. (blank = auto)",fNote:"Note",addExpenseBtn:"Add expense",
 recentExpenses:"Recent expense entries",toastExpense:"Expense added — accounts updated.",
 accAsOf:"As of",accPeriod:"Period",centreWord:"Centre",
+thTotalPayable:"Total payable",thScheduled:"Scheduled collection",thCollectedDue:"Collected (vs schedule)",
+thLoanChange:"Loan change",thSavingsChange:"Savings change",liquidTotal:"Total liquid funds (cash+bank+mobile)",
+monthNet:"Net surplus/deficit (this month)",trialDiff:"Difference (assets − liabilities)",trialCheck:"Books balanced?",
+trialCheckOk:"✓ Balanced",trialCheckBad:"✗ Not balanced",
 footerAbout:"A non-profit organisation providing micro-loans and social services in Cumilla district since 2016.",
 regLine:"Registered with the Dept. of Social Services, Cumilla (sample no. — demo)",
 headOffice:"Head office",
@@ -1401,7 +1414,10 @@ function renderAdmin(){
     var m=memberById(p.memberId);
     return "<tr><td data-l='"+t("thMember")+"'><b>"+esc(m?L(m.name):"")+"</b></td><td data-l='"+t("thMethod")+"'>"+
       esc(methodLabel(p.method))+"</td><td data-l='"+t("thAmount")+"'><b>"+money(p.amount)+"</b></td>"+
-      "<td data-l='"+t("thStatus")+"'>"+badge(p.status)+"</td></tr>";
+      "<td data-l='"+t("thStatus")+"'>"+badge(p.status)+"</td><td class='no-l'>"+
+      (p.status==="approved"?
+      '<button class="btn ghost small" data-receipt="'+p.id+'">'+t("receipt")+"</button>":"")+
+      "</td></tr>";
   }).join("");
 
   var q=($("memberSearch").value||"").trim().toLowerCase();
@@ -1545,7 +1561,7 @@ function splitAmt(loan,amount){
   return{principal:p,charge:amount-p};}
 function isoDate(d){var m=d.getMonth()+1,dd=d.getDate();
   return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd;}
-var accTab="overview", accMemberId=1, accCsv={title:"accounts",rows:[]}, accPrintInner="", accPrintTitle="";
+var accTab="overview", accMemberId=1, accPrintInner="", accPrintTitle="";
 function accFilters(){
   var fromV=$("accFrom").value,toV=$("accTo").value;
   var from=fromV?new Date(fromV+"T00:00:00"):new Date(0);
@@ -1610,7 +1626,7 @@ function accShell(titleKey,inner,printInner,note){
   accPrintTitle=t(titleKey);accPrintInner=printInner||inner;
   return '<div class="card"><div class="acc-head"><h3>'+esc(t(titleKey))+'</h3><span class="sp"></span>'+
     '<button class="btn ghost small" data-acc-print>'+esc(t("printBtn"))+"</button>"+
-    '<button class="btn small" data-acc-csv>'+esc(t("csvBtn"))+"</button></div>"+inner+
+    '<button class="btn small" data-acc-excel>'+esc(t("excelBtn"))+"</button></div>"+inner+
     (note?'<p class="acc-note">'+esc(note)+"</p>":"")+"</div>";}
 function emptyRow(cols){return '<tr><td colspan="'+cols+'" style="text-align:center;color:var(--muted)">'+
   esc(t("noRecords"))+"</td></tr>";}
@@ -1635,8 +1651,7 @@ function accOverview(f){
   var periodExp=incomeExpense(f).totalExpense;
   var periodRows=[[t("periodCollection"),periodColl],[t("periodDisburse"),periodDisb],
     [t("periodExpense"),periodExp]];
-  accCsv={title:"accounts-summary",rows:[[t("thHead"),t("thAmount")]]
-    .concat(cards).concat(periodRows)};
+  
   var printInner=accTable([t("thHead"),t("thAmount")],
     cards.concat(periodRows).map(function(r){
       return "<tr>"+td(t("thHead"),esc(r[0]))+td(t("thAmount"),"<b>"+money(r[1])+"</b>")+"</tr>";}).join(""));
@@ -1650,7 +1665,7 @@ function accOverview(f){
 function accCollection(f){
   var rows=approvedIn(f).slice().sort(function(a,b){return b.date-a.date;});
   var tot={principal:0,charge:0,savings:0,total:0};
-  var csvRows=rows.map(function(p){
+  var dataRows=rows.map(function(p){
     var m=memberById(p.memberId),sp=splitAmt(loanById(p.loanId),p.amount);
     tot.principal+=sp.principal;tot.charge+=sp.charge;tot.savings+=(p.savingsAmt||0);
     tot.total+=p.amount+(p.savingsAmt||0);
@@ -1661,10 +1676,8 @@ function accCollection(f){
       by:p.receivedBy?L(p.receivedBy):""};});
   var headers=[t("thDate"),t("thMember"),t("thCentre"),t("thWeek"),t("thPrincipal"),
     t("thChargeAmt"),t("thSavingsDep"),t("thTotal"),t("thMethod"),t("thReceivedBy")];
-  accCsv={title:"daily-collection",rows:[headers].concat(csvRows.map(function(r){
-    return[r.date,r.member,r.centre,r.week,r.principal,r.charge,r.savings,r.total,r.method,r.by];}))
-    .concat([[t("grandTotal"),"","","",tot.principal,tot.charge,tot.savings,tot.total,"",""]])};
-  var shown=csvRows.slice(0,60),body="",lastDay=null,daySum=0;
+  
+  var shown=dataRows.slice(0,60),body="",lastDay=null,daySum=0;
   function flushDay(){
     if(lastDay!==null)body+="<tr>"+td(t("thDate"),"<b>"+esc(t("dayTotal"))+"</b>")+
       td(t("thTotal"),"<b>"+money(daySum)+"</b>")+"</tr>";}
@@ -1681,8 +1694,8 @@ function accCollection(f){
   var foot="<tr>"+td(headers[0],"<b>"+esc(t("grandTotal"))+"</b>")+
     td(headers[4],money(tot.principal))+td(headers[5],money(tot.charge))+
     td(headers[6],money(tot.savings))+td(headers[7],money(tot.total))+"</tr>";
-  var note=csvRows.length>shown.length?
-    t("showingRows")+" "+num(shown.length)+" / "+num(csvRows.length)+" "+t("rowsWord"):"";
+  var note=dataRows.length>shown.length?
+    t("showingRows")+" "+num(shown.length)+" / "+num(dataRows.length)+" "+t("rowsWord"):"";
   return accShell("accCollection",accTable(headers,body,foot),null,note);
 }
 function accDisburse(f){
@@ -1700,11 +1713,7 @@ function accDisburse(f){
       td(headers[6],money(l.weekly))+td(headers[7],fmtDate(l.start))+
       td(headers[8],"<b>"+money(loanDue(l))+"</b>")+"</tr>";}).join("");
   if(!rows.length)body=emptyRow(headers.length);
-  accCsv={title:"loan-disbursement",rows:[headers].concat(rows.map(function(l){
-    var m=memberById(l.memberId);
-    return[m?L(m.name):"",m?branchName(m.branch):"",loanTypeName(l.type),l.principal,
-      l.total-l.principal,l.weeks,l.weekly,fmtDate(l.start),loanDue(l)];}))
-    .concat([[t("grandTotal"),"","",totAmt,"","","","",totDue]])};
+  
   var foot="<tr>"+td(headers[0],"<b>"+esc(t("grandTotal"))+"</b>")+
     td(headers[3],money(totAmt))+td(headers[8],money(totDue))+"</tr>";
   return accShell("accDisburse",accTable(headers,body,foot));
@@ -1736,11 +1745,7 @@ function accOutstanding(f){
       td(headers[7],"<b>"+money(r.overAmt)+"</b>")+
       r.buckets.map(function(b,i){return td(headers[8+i],b?money(b):"—");}).join("")+"</tr>";}).join("");
   if(!data.length)body=emptyRow(headers.length);
-  accCsv={title:"outstanding-dues",rows:[headers].concat(data.map(function(r){
-    return[r.m?L(r.m.name):"",r.m?branchName(r.m.branch):"",r.l.total,loanPaid(r.l),
-      loanDue(r.l),r.nx?fmtDate(r.nx.due):"",r.overCount,r.overAmt]
-      .concat(r.buckets);}))
-    .concat([[t("grandTotal"),"","","",totDue,"","",totOver,"","","",""]])};
+  
   var foot="<tr>"+td(headers[0],"<b>"+esc(t("grandTotal"))+"</b>")+
     td(headers[4],money(totDue))+td(headers[7],money(totOver))+"</tr>";
   return accShell("accOutstanding",accTable(headers,body,foot),null,t("agingNote"));
@@ -1767,10 +1772,7 @@ function accSavings(f){
       td(headers[3],money(r.s.deposits))+td(headers[4],money(r.s.withdrawals))+
       td(headers[5],"<b>"+money(r.s.balance)+"</b>")+"</tr>";}).join("");
   if(!data.length)body=emptyRow(headers.length);
-  accCsv={title:"savings-report",rows:[headers].concat(data.map(function(r){
-    return[L(r.m.name),branchName(r.m.branch),r.s.opening,r.s.deposits,
-      r.s.withdrawals,r.s.balance];}))
-    .concat([[t("totalSavingsLiab"),"",tot.opening,tot.deposits,tot.withdrawals,tot.balance]])};
+  
   var foot="<tr>"+td(headers[0],"<b>"+esc(t("totalSavingsLiab"))+"</b>")+
     td(headers[2],money(tot.opening))+td(headers[3],money(tot.deposits))+
     td(headers[4],money(tot.withdrawals))+td(headers[5],money(tot.balance))+"</tr>";
@@ -1793,12 +1795,7 @@ function accIncomeExpense(f){
     '<div class="calc-result"><span>'+esc(netLabel)+"</span><b>"+money(Math.abs(ie.net))+"</b>"+
     "<span>"+esc(t("incomeWord"))+" "+money(ie.totalIncome)+" − "+
     esc(t("expenseWord"))+" "+money(ie.totalExpense)+"</span></div>";
-  accCsv={title:"income-expense",rows:[headers]
-    .concat([[t("incomeWord"),""]])
-    .concat(incomeHeads.map(function(h){return[t(h[1]),ie.inc[h[0]]||0];}))
-    .concat([[t("grandTotal")+" ("+t("incomeWord")+")",ie.totalIncome],[t("expenseWord"),""]])
-    .concat(expenseHeads.map(function(h){return[t(h[1]),ie.exp[h[0]]||0];}))
-    .concat([[t("grandTotal")+" ("+t("expenseWord")+")",ie.totalExpense],[netLabel,ie.net]])};
+  
   return accShell("accIncomeExpense",inner);
 }
 function accCashBook(f){
@@ -1825,14 +1822,7 @@ function accCashBook(f){
     rows.push({e:e,receipt:a.receipt,payment:a.payment,balance:balance});});
   var headers=[t("thDate"),t("thDescription"),t("thVoucher"),t("thMethod"),
     t("thReceipt"),t("thPayment"),t("thBalance")];
-  accCsv={title:"cash-book",rows:[headers]
-    .concat([[t("openingBalance"),"","","","", "",opening]])
-    .concat(rows.map(function(r){
-      return[fmtDate(r.e.date),r.e.desc,r.e.voucher,
-        r.e.channel==="transfer"?(channelLabel(r.e.from)+" → "+channelLabel(r.e.to)):
-          channelLabel(r.e.channel),
-        r.receipt||"",r.payment||"",r.balance];}))
-    .concat([[t("closingBalance"),"","","",totR,totP,balance]])};
+  
   var shown=rows.slice(-80);
   var body="<tr>"+td(headers[0],"<b>"+esc(t("openingBalance"))+"</b>")+
     td(headers[6],"<b>"+money(opening)+"</b>")+"</tr>"+
@@ -1879,9 +1869,7 @@ function accBranchSummary(f){
       td(headers[3],money(r.coll))+td(headers[4],"<b>"+money(r.due)+"</b>")+
       td(headers[5],money(r.over))+td(headers[6],money(r.sav))+
       td(headers[7],r.recovery===null?"—":num(r.recovery)+"%")+"</tr>";}).join("");
-  accCsv={title:"branch-summary",rows:[headers].concat(data.map(function(r){
-    return[L(r.b.name),r.members,r.disb,r.coll,r.due,r.over,r.sav,
-      r.recovery===null?"":r.recovery+"%"];}))};
+  
   return accShell("accBranchSummary",accTable(headers,body));
 }
 function accLedger(f){
@@ -1922,9 +1910,7 @@ function accLedger(f){
       td(headers[5],"<b>"+money(e.loanBal)+"</b>")+
       td(headers[6],"<b>"+money(e.savBal)+"</b>")+"</tr>";}).join("");
   if(!shown.length)body=emptyRow(headers.length);
-  accCsv={title:"member-ledger",rows:[headers].concat(shown.map(function(e){
-    return[fmtDate(e.date),e.desc,e.principal||"",e.charge||"",e.savings||"",
-      e.loanBal,e.savBal];}))};
+  
   var select='<div class="field" style="max-width:420px"><label>'+esc(t("selectMember"))+
     '</label><select id="accLedgerMember" aria-label="Ledger member">'+
     members.map(function(x){
@@ -1948,10 +1934,7 @@ function accExpenseEntry(f){
       td(headers[4],esc(e.voucher))+td(headers[5],"<b>"+money(e.amount)+"</b>")+
       td(headers[6],esc(e.note))+"</tr>";}).join("");
   if(!rows.length)body=emptyRow(headers.length);
-  accCsv={title:"expenses",rows:[headers].concat(rows.map(function(e){
-    return[fmtDate(e.date),headLabel(expenseHeads,e.head),branchName(e.branch),
-      channelLabel(e.paidFrom),e.voucher,e.amount,e.note];}))
-    .concat([[t("grandTotal"),"","","","",tot,""]])};
+  
   var form='<form id="expenseForm"><div class="form-grid">'+
     '<div class="field"><label>'+esc(t("fDate"))+'</label>'+
       '<input type="date" id="expDate" aria-label="Expense date" value="'+isoDate(new Date())+'" required></div>'+
@@ -2004,10 +1987,7 @@ function accTrial(){
   var inner='<div class="grid g2" style="align-items:start"><div>'+
     side(t("assetsWord"),assets,totalAssets,t("totalAssets"))+"</div><div>"+
     side(t("liabilitiesWord"),liabs,totalLiabs,t("totalLiabilities"))+"</div></div>";
-  accCsv={title:"trial-balance",rows:[headers]
-    .concat([[t("assetsWord"),""]]).concat(assets)
-    .concat([[t("totalAssets"),totalAssets],[t("liabilitiesWord"),""]]).concat(liabs)
-    .concat([[t("totalLiabilities"),totalLiabs]])};
+  
   return accShell("accTrial",inner,null,t("trialNote"));
 }
 var accTabsList=[["overview","accOverview"],["collection","accCollection"],
@@ -2057,11 +2037,7 @@ $("accBody").addEventListener("click",function(e){
       esc(f.branch==="all"?t("allBranches"):branchName(f.branch))+" · "+
       esc(t("accAsOf"))+": "+fmtDate(new Date())+"</div>"+accPrintInner;
     $("printOverlay").classList.remove("hidden");return;}
-  if(e.target.closest("[data-acc-csv]")){
-    var csv="\ufeff"+accCsv.rows.map(function(r){
-      return r.map(function(c){
-        return '"'+String(c===null||c===undefined?"":c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
-    downloadFile("polli-bkash-"+accCsv.title+".csv",csv,"text/csv;charset=utf-8");}});
+  if(e.target.closest("[data-acc-excel]")){downloadReportExcel(accTab);}});
 $("accBody").addEventListener("change",function(e){
   if(e.target.id==="accLedgerMember"){accMemberId=Number(e.target.value);renderAccounts();}});
 $("accBody").addEventListener("submit",function(e){
@@ -2082,6 +2058,792 @@ $("printClose").addEventListener("click",function(){
   $("printOverlay").classList.add("hidden");});
 $("printOverlay").addEventListener("click",function(e){
   if(e.target===$("printOverlay"))$("printOverlay").classList.add("hidden");});
+</script>
+
+<script>
+/* ================= Excel (.xlsx) reports + PDF receipts =================
+   Generated entirely in-page (no CDN): a minimal OOXML writer with live
+   formulas, styled headers, frozen panes and print setup; receipts are
+   drawn on canvas (correct Bengali shaping) and embedded as a JPEG in a
+   real PDF file. */
+function colL(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function xmlEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;");}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;
+    for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=(typeof f.data==="string")?enc.encode(f.data):f.data;
+    var crc=crc32(data);
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);
+    lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);
+    lh.setUint16(26,name.length,true);lh.setUint16(28,0,true);
+    chunks.push(new Uint8Array(lh.buffer),name,data);
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+    ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);
+    ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+    ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);
+    ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    offset+=30+name.length+data.length;});
+  var centralSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  var all=chunks.concat(central,[new Uint8Array(end.buffer)]);
+  var total=all.reduce(function(s,c){return s+c.length;},0),out=new Uint8Array(total),pos=0;
+  all.forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;}
+var XLSX_STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+'<numFmts count="4">'+
+'<numFmt numFmtId="164" formatCode="#,##0&quot; ৳&quot;"/>'+
+'<numFmt numFmtId="165" formatCode="dd-mmm-yyyy"/>'+
+'<numFmt numFmtId="166" formatCode="0.0%"/>'+
+'<numFmt numFmtId="167" formatCode="#,##0"/></numFmts>'+
+'<fonts count="6">'+
+'<font><sz val="11"/><name val="Hind Siliguri"/></font>'+
+'<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Hind Siliguri"/></font>'+
+'<font><b/><sz val="16"/><color rgb="FF14532D"/><name val="Hind Siliguri"/></font>'+
+'<font><b/><sz val="13"/><color rgb="FF14532D"/><name val="Hind Siliguri"/></font>'+
+'<font><b/><sz val="11"/><name val="Hind Siliguri"/></font>'+
+'<font><i/><sz val="10"/><color rgb="FF5C665C"/><name val="Hind Siliguri"/></font></fonts>'+
+'<fills count="5"><fill><patternFill patternType="none"/></fill>'+
+'<fill><patternFill patternType="gray125"/></fill>'+
+'<fill><patternFill patternType="solid"><fgColor rgb="FF14532D"/></patternFill></fill>'+
+'<fill><patternFill patternType="solid"><fgColor rgb="FFE3EFE5"/></patternFill></fill>'+
+'<fill><patternFill patternType="solid"><fgColor rgb="FFDCE9DE"/></patternFill></fill></fills>'+
+'<borders count="2"><border/>'+
+'<border><left style="thin"><color rgb="FFB9C2B6"/></left>'+
+'<right style="thin"><color rgb="FFB9C2B6"/></right>'+
+'<top style="thin"><color rgb="FFB9C2B6"/></top>'+
+'<bottom style="thin"><color rgb="FFB9C2B6"/></bottom></border></borders>'+
+'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+'<cellXfs count="19">'+
+'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+ /*0 default*/
+'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+ /*1 title*/
+'<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+ /*2 subtitle*/
+'<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+ /*3 meta*/
+'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+ /*4 header*/
+'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+ /*5 text*/
+'<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+ /*6 money*/
+'<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+ /*7 date*/
+'<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+ /*8 pct*/
+'<xf numFmtId="167" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+ /*9 int*/
+'<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+ /*10 total text*/
+'<xf numFmtId="164" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+ /*11 total money*/
+'<xf numFmtId="167" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+ /*12 total int*/
+'<xf numFmtId="166" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+ /*13 total pct*/
+'<xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'+ /*14 section*/
+'<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+ /*15 bold text*/
+'<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+ /*16 note*/
+'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+ /*17 center*/
+'<xf numFmtId="164" fontId="4" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>'+ /*18 bold money*/
+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function xlStyle(kind,cell){
+  var fmt=cell&&cell.fmt;
+  if(kind==="total")return fmt==="money"?11:(fmt==="int"?12:(fmt==="pct"?13:10));
+  if(kind==="section")return 14;
+  if(fmt==="money")return cell&&cell.b?18:6;
+  if(fmt==="date")return 7;
+  if(fmt==="pct")return 8;
+  if(fmt==="int")return 9;
+  if(fmt==="center")return 17;
+  return cell&&cell.b?15:5;}
+function xlSerial(d){
+  return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-
+    Date.UTC(1899,11,30))/86400000);}
+function xlCell(ref,kind,cell){
+  if(cell===null||cell===undefined||cell==="")return "";
+  if(typeof cell!=="object")cell={v:cell};
+  var s=xlStyle(kind,cell),v=cell.v;
+  if(cell.f){
+    if(typeof v==="string")
+      return '<c r="'+ref+'" s="'+s+'" t="str"><f>'+xmlEsc(cell.f)+'</f><v>'+xmlEsc(v)+'</v></c>';
+    var fv=(typeof v==="number"&&isFinite(v))?v:0;
+    return '<c r="'+ref+'" s="'+s+'"><f>'+xmlEsc(cell.f)+'</f><v>'+fv+'</v></c>';}
+  if(v instanceof Date)
+    return '<c r="'+ref+'" s="'+s+'"><v>'+xlSerial(v)+'</v></c>';
+  if(typeof v==="number")
+    return '<c r="'+ref+'" s="'+s+'"><v>'+(isFinite(v)?v:0)+'</v></c>';
+  return '<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+
+    xmlEsc(v)+'</t></is></c>';}
+function sheetNameClean(name,used){
+  var s=String(name).replace(/[\[\]:*?\/\\]/g,"-").trim();
+  s=Array.from(s).slice(0,31).join("")||"Sheet";
+  var base=s,i=2;
+  while(used[s]){var suf=" ("+i+")";s=Array.from(base).slice(0,31-suf.length).join("")+suf;i++;}
+  used[s]=1;return s;}
+function sheetXml(sh,f){
+  var nCols=Math.max(sh.headers.length,sh.widths.length,2);
+  var lastCol=colL(nCols-1);
+  var period=t("accPeriod")+": "+fmtDate(f.from)+" — "+fmtDate(f.to)+" · "+
+    t("thBranch")+": "+(f.branch==="all"?t("allBranches"):branchName(f.branch))+" · "+
+    t("accAsOf")+": "+fmtDate(new Date());
+  var rows="",merges=[];
+  function titleRow(r,text,style,height){
+    merges.push("A"+r+":"+lastCol+r);
+    return '<row r="'+r+'" ht="'+height+'" customHeight="1"><c r="A'+r+'" s="'+style+
+      '" t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(text)+'</t></is></c></row>';}
+  rows+=titleRow(1,t("orgName"),1,26);
+  rows+=titleRow(2,sh.title,2,22);
+  rows+=titleRow(3,period,3,18);
+  rows+='<row r="4" ht="6" customHeight="1"/>';
+  rows+='<row r="5" ht="30" customHeight="1">'+sh.headers.map(function(h,i){
+    return '<c r="'+colL(i)+'5" s="4" t="inlineStr"><is><t xml:space="preserve">'+
+      xmlEsc(h)+'</t></is></c>';}).join("")+'</row>';
+  var r=6;
+  sh.rows.forEach(function(row){
+    if(row.kind==="section"){
+      merges.push("A"+r+":"+lastCol+r);
+      rows+='<row r="'+r+'"><c r="A'+r+'" s="14" t="inlineStr"><is><t xml:space="preserve">'+
+        xmlEsc(row.cells[0])+'</t></is></c></row>';r++;return;}
+    rows+='<row r="'+r+'">'+row.cells.map(function(c,i){
+      return xlCell(colL(i)+r,row.kind,c);}).join("")+'</row>';r++;});
+  var lastRow=r-1;
+  if(sh.note){
+    merges.push("A"+r+":"+lastCol+r);
+    rows+='<row r="'+r+'"><c r="A'+r+'" s="16" t="inlineStr"><is><t xml:space="preserve">'+
+      xmlEsc(sh.note)+'</t></is></c></row>';lastRow=r;r++;}
+  var cols=sh.widths.map(function(w,i){
+    return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join("");
+  var filterRows=sh.rows.length-
+    ((sh.rows.length&&sh.rows[sh.rows.length-1].kind==="total")?1:0);
+  var filter=(sh.filter&&filterRows>0)?'<autoFilter ref="A5:'+lastCol+(5+filterRows)+'"/>':"";
+  return {xml:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<sheetProperties><pageSetUpPr fitToPage="1"/></sheetProperties>'+
+    '<sheetViews><sheetView workbookViewId="0" showGridLines="0">'+
+    '<pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/>'+
+    '<selection pane="bottomLeft" activeCell="A6" sqref="A6"/></sheetView></sheetViews>'+
+    '<sheetFormatPr defaultRowHeight="18"/><cols>'+cols+'</cols>'+
+    '<sheetData>'+rows+'</sheetData>'+filter+
+    (merges.length?'<mergeCells count="'+merges.length+'">'+
+      merges.map(function(m){return '<mergeCell ref="'+m+'"/>';}).join("")+'</mergeCells>':"")+
+    '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'+
+    '<pageSetup orientation="'+(nCols>6?"landscape":"portrait")+
+    '" paperSize="9" fitToWidth="1" fitToHeight="0"/>'+
+    '<headerFooter><oddFooter>&amp;C'+xmlEsc(t("orgName"))+' — &amp;A · &amp;P/&amp;N</oddFooter></headerFooter>'+
+    '</worksheet>',
+    lastCol:lastCol,lastRow:lastRow};}
+function buildXlsx(sheets,f){
+  var used={},names=[],parts=[],defined="";
+  sheets.forEach(function(sh,i){
+    var nm=sheetNameClean(sh.name,used);names.push(nm);
+    var sx=sheetXml(sh,f);
+    parts.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:sx.xml});
+    var q="'"+nm.replace(/'/g,"''")+"'";
+    defined+='<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">'+q+'!$1:$5</definedName>'+
+      '<definedName name="_xlnm.Print_Area" localSheetId="'+i+'">'+q+'!$A$1:$'+
+      sx.lastCol+'$'+sx.lastRow+'</definedName>';});
+  var workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<workbookPr/><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+
+    names.map(function(nm,i){
+      return '<sheet name="'+xmlEsc(nm)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';}).join("")+
+    '</sheets><definedNames>'+defined+'</definedNames>'+
+    '<calcPr fullCalcOnLoad="1"/></workbook>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    names.map(function(nm,i){
+      return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';}).join("")+
+    '<Relationship Id="rId'+(names.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    names.map(function(nm,i){
+      return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';}).join("")+
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
+  var rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
+  var core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '+
+    'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+xmlEsc(t("orgName"))+
+    '</dc:title><dc:creator>'+xmlEsc(t("orgName"))+'</dc:creator></cp:coreProperties>';
+  return zipStore([{name:"[Content_Types].xml",data:contentTypes},
+    {name:"_rels/.rels",data:rootRels},{name:"docProps/core.xml",data:core},
+    {name:"xl/workbook.xml",data:workbook},{name:"xl/_rels/workbook.xml.rels",data:rels},
+    {name:"xl/styles.xml",data:XLSX_STYLES}].concat(parts));}
+/* ---- cell helpers: M money, I int, D date, P pct, F formula ---- */
+function M(v,b){return{v:v,fmt:"money",b:!!b};}
+function I(v){return{v:v,fmt:"int"};}
+function D(v){return{v:v,fmt:"date"};}
+function PC(v){return{v:v,fmt:"pct"};}
+function FM(f,v,fmt){return{f:f,v:v,fmt:fmt||"money"};}
+function sumF(col,first,last,val,fmt){
+  if(last<first)return{v:val,fmt:fmt||"money"};
+  return FM("SUM("+col+first+":"+col+last+")",val,fmt);}
+var R0=6; /* first data row in every sheet */
+function sheetSpec(key,name,title,headers,widths,rows,opts){
+  opts=opts||{};
+  return{key:key,name:name,title:title,headers:headers,widths:widths,rows:rows,
+    note:opts.note||"",filter:opts.filter!==false};}
+var SHEET_NAMES={
+  overview:{bn:"সারসংক্ষেপ",en:"Summary"},
+  collection:{bn:"দৈনিক আদায়",en:"Daily Collection"},
+  disburse:{bn:"ঋণ বিতরণ",en:"Loan Disbursement"},
+  outstanding:{bn:"বকেয়া",en:"Outstanding"},
+  savings:{bn:"সঞ্চয়",en:"Savings"},
+  income:{bn:"আয়-ব্যয়",en:"Income-Expense"},
+  cashbook:{bn:"ক্যাশ বই",en:"Cash Book"},
+  branch:{bn:"শাখা সারসংক্ষেপ",en:"Branch Summary"},
+  ledger:{bn:"সদস্য লেজার",en:"Member Ledger"},
+  expense:{bn:"খরচ",en:"Expenses"},
+  trial:{bn:"ট্রায়াল ব্যালেন্স",en:"Trial Balance"},
+  branchReport:{bn:"শাখা রিপোর্ট",en:"Branch Report"}};
+var SHEET_FILES={overview:"accounts-summary",collection:"daily-collection",
+  disburse:"loan-disbursement",outstanding:"outstanding-dues",savings:"savings-report",
+  income:"income-expense",cashbook:"cash-book",branch:"branch-summary",
+  ledger:"member-ledger",expense:"expenses",trial:"trial-balance",
+  branchReport:"branch-report"};
+function sn(key){return SHEET_NAMES[key][lang];}
+
+function xlOverview(f){
+  var bal=channelBalances();
+  var outstanding=loans.reduce(function(s,l){return s+loanDue(l);},0);
+  var savings=members.reduce(function(s,m){return s+m.savings;},0);
+  var now=new Date();
+  var mie=incomeExpense({from:new Date(now.getFullYear(),now.getMonth(),1),to:now,branch:"all",channel:"all"});
+  var overdue=0;loans.forEach(function(l){overdueInst(l).forEach(function(x){overdue+=x.amount;});});
+  var periodColl=approvedIn(f).reduce(function(s,p){return s+p.amount;},0);
+  var periodDisb=loans.filter(function(l){return inRange(l.start,f)&&branchOk(l.memberId,f);})
+    .reduce(function(s,l){return s+l.principal;},0);
+  var periodExp=incomeExpense(f).totalExpense;
+  var liquid=bal.Cash+bal.Bank+bal.bKash+bal.Nagad;
+  var rows=[
+    {kind:"data",cells:[t("cashInHand"),M(bal.Cash)]},
+    {kind:"data",cells:[t("bankBalance"),M(bal.Bank)]},
+    {kind:"data",cells:[t("bkashBalance"),M(bal.bKash)]},
+    {kind:"data",cells:[t("nagadBalance"),M(bal.Nagad)]},
+    {kind:"total",cells:[t("liquidTotal"),FM("SUM(B"+R0+":B"+(R0+3)+")",liquid)]},
+    {kind:"data",cells:[t("totalOutstanding"),M(outstanding)]},
+    {kind:"data",cells:[t("totalSavingsLiab"),M(savings)]},
+    {kind:"data",cells:[t("todayCollection"),M(todayCollection())]},
+    {kind:"data",cells:[t("monthIncome"),M(mie.totalIncome)]},
+    {kind:"data",cells:[t("monthExpense"),M(mie.totalExpense)]},
+    {kind:"total",cells:[t("monthNet"),FM("B"+(R0+8)+"-B"+(R0+9),mie.net)]},
+    {kind:"data",cells:[t("overdueAmount"),M(overdue)]},
+    {kind:"section",cells:[t("periodSummary")]},
+    {kind:"data",cells:[t("periodCollection"),M(periodColl)]},
+    {kind:"data",cells:[t("periodDisburse"),M(periodDisb)]},
+    {kind:"data",cells:[t("periodExpense"),M(periodExp)]}];
+  return sheetSpec("overview",sn("overview"),t("accOverview"),
+    [t("thHead"),t("thAmount")],[52,20],rows,{filter:false});}
+function xlCollection(f){
+  var list=approvedIn(f).slice().sort(function(a,b){return b.date-a.date;});
+  var tot={p:0,c:0,s:0,t:0};
+  var rows=list.map(function(p,i){
+    var m=memberById(p.memberId),sp=splitAmt(loanById(p.loanId),p.amount);
+    var sav=p.savingsAmt||0,total=p.amount+sav,r=R0+i;
+    tot.p+=sp.principal;tot.c+=sp.charge;tot.s+=sav;tot.t+=total;
+    return{kind:"data",cells:[D(p.date),{v:m?L(m.name):"",b:true},
+      (m?branchName(m.branch):"")+" · "+t("centreWord")+"-"+(m?m.id:""),
+      {v:p.week||"",fmt:"center"},M(sp.principal),M(sp.charge),M(sav),
+      FM("SUM(E"+r+":G"+r+")",total),methodLabel(p.method),
+      p.receivedBy?L(p.receivedBy):""]};});
+  var last=R0+rows.length-1;
+  rows.push({kind:"total",cells:[t("grandTotal"),"","","",
+    sumF("E",R0,last,tot.p),sumF("F",R0,last,tot.c),
+    sumF("G",R0,last,tot.s),sumF("H",R0,last,tot.t),"",""]});
+  return sheetSpec("collection",sn("collection"),t("accCollection"),
+    [t("thDate"),t("thMember"),t("thCentre"),t("thWeek"),t("thPrincipal"),
+     t("thChargeAmt"),t("thSavingsDep"),t("thTotal"),t("thMethod"),t("thReceivedBy")],
+    [14,24,30,10,15,15,15,16,16,20],rows);}
+function xlDisburse(f){
+  var list=loans.filter(function(l){return inRange(l.start,f)&&branchOk(l.memberId,f);})
+    .slice().sort(function(a,b){return b.start-a.start;});
+  var tot={p:0,c:0,t:0,paid:0,due:0};
+  var rows=list.map(function(l,i){
+    var m=memberById(l.memberId),charge=l.total-l.principal,paid=loanPaid(l),due=loanDue(l),r=R0+i;
+    tot.p+=l.principal;tot.c+=charge;tot.t+=l.total;tot.paid+=paid;tot.due+=due;
+    return{kind:"data",cells:[{v:m?L(m.name):"",b:true},m?branchName(m.branch):"",
+      loanTypeName(l.type),M(l.principal),M(charge),
+      FM("D"+r+"+E"+r,l.total),I(l.weeks),M(l.weekly),D(l.start),M(paid),
+      FM("F"+r+"-J"+r,due)]};});
+  var last=R0+rows.length-1;
+  rows.push({kind:"total",cells:[t("grandTotal"),"","",
+    sumF("D",R0,last,tot.p),sumF("E",R0,last,tot.c),sumF("F",R0,last,tot.t),
+    "", "", "",sumF("J",R0,last,tot.paid),sumF("K",R0,last,tot.due)]});
+  return sheetSpec("disburse",sn("disburse"),t("accDisburse"),
+    [t("thMember"),t("thBranch"),t("thLoanType"),t("thAmount"),t("thChargeAmt"),
+     t("thTotalPayable"),t("thTermWeeks"),t("thWeekly"),t("thDisburseDate"),
+     t("thPaidAmt"),t("dueNow")],
+    [24,24,22,16,16,17,13,15,16,16,16],rows);}
+function xlOutstanding(f){
+  var list=loans.filter(function(l){return branchOk(l.memberId,f)&&loanDue(l)>0;});
+  var tot={t:0,paid:0,due:0,oc:0,oa:0,b:[0,0,0,0]};
+  var rows=list.map(function(l,i){
+    var m=memberById(l.memberId),nx=nextInst(l),buckets=[0,0,0,0],oc=0,oa=0;
+    l.installments.forEach(function(x){
+      if(x.status!=="paid"&&x.due<f.to){
+        var days=Math.floor((f.to-x.due)/86400000);
+        if(days>0){oc++;oa+=x.amount;
+          buckets[days<=30?0:(days<=60?1:(days<=90?2:3))]+=x.amount;}}});
+    var paid=loanPaid(l),due=loanDue(l),r=R0+i;
+    tot.t+=l.total;tot.paid+=paid;tot.due+=due;tot.oc+=oc;tot.oa+=oa;
+    buckets.forEach(function(b,j){tot.b[j]+=b;});
+    return{kind:"data",cells:[{v:(m?L(m.name):"")+" ("+(m?m.mobile:"")+")",b:true},
+      m?branchName(m.branch):"",M(l.total),M(paid),FM("C"+r+"-D"+r,due),
+      nx?D(nx.due):"—",I(oc),FM("SUM(I"+r+":L"+r+")",oa),
+      M(buckets[0]),M(buckets[1]),M(buckets[2]),M(buckets[3])]};});
+  var last=R0+rows.length-1;
+  rows.push({kind:"total",cells:[t("grandTotal"),"",
+    sumF("C",R0,last,tot.t),sumF("D",R0,last,tot.paid),sumF("E",R0,last,tot.due),
+    "",sumF("G",R0,last,tot.oc,"int"),sumF("H",R0,last,tot.oa),
+    sumF("I",R0,last,tot.b[0]),sumF("J",R0,last,tot.b[1]),
+    sumF("K",R0,last,tot.b[2]),sumF("L",R0,last,tot.b[3])]});
+  return sheetSpec("outstanding",sn("outstanding"),t("accOutstanding"),
+    [t("thMember"),t("thBranch"),t("totalLoan"),t("thPaidAmt"),t("dueNow"),
+     t("thNextDate"),t("thOverdueWeeks"),t("thOverdueAmt"),"1-30","31-60","61-90","90+"],
+    [30,24,17,16,16,16,13,16,14,14,14,14],rows,{note:t("agingNote")});}
+function xlSavings(f){
+  var list=members.filter(function(m){return f.branch==="all"||m.branch===f.branch;});
+  var tot={o:0,d:0,w:0,b:0};
+  var rows=list.map(function(m,i){
+    var s=savingsFigures(m),r=R0+i;
+    tot.o+=s.opening;tot.d+=s.deposits;tot.w+=s.withdrawals;tot.b+=s.balance;
+    return{kind:"data",cells:[{v:L(m.name),b:true},branchName(m.branch),
+      M(s.opening),M(s.deposits),M(s.withdrawals),
+      FM("C"+r+"+D"+r+"-E"+r,s.balance)]};});
+  var last=R0+rows.length-1;
+  rows.push({kind:"total",cells:[t("totalSavingsLiab"),"",
+    sumF("C",R0,last,tot.o),sumF("D",R0,last,tot.d),
+    sumF("E",R0,last,tot.w),sumF("F",R0,last,tot.b)]});
+  return sheetSpec("savings",sn("savings"),t("accSavings"),
+    [t("thMember"),t("thBranch"),t("thOpening"),t("thDeposits"),
+     t("thWithdrawals"),t("thBalance")],
+    [26,26,17,17,17,18],rows);}
+function xlIncome(f){
+  var ie=incomeExpense(f),rows=[],r=R0;
+  rows.push({kind:"section",cells:[t("incomeWord")]});r++;
+  var incFirst=r;
+  incomeHeads.forEach(function(h){
+    rows.push({kind:"data",cells:[t(h[1]),M(ie.inc[h[0]]||0)]});r++;});
+  var incTotalRow=r;
+  rows.push({kind:"total",cells:[t("grandTotal")+" ("+t("incomeWord")+")",
+    sumF("B",incFirst,r-1,ie.totalIncome)]});r++;
+  rows.push({kind:"section",cells:[t("expenseWord")]});r++;
+  var expFirst=r;
+  expenseHeads.forEach(function(h){
+    rows.push({kind:"data",cells:[t(h[1]),M(ie.exp[h[0]]||0)]});r++;});
+  var expTotalRow=r;
+  rows.push({kind:"total",cells:[t("grandTotal")+" ("+t("expenseWord")+")",
+    sumF("B",expFirst,r-1,ie.totalExpense)]});r++;
+  rows.push({kind:"total",cells:[ie.net>=0?t("netSurplus"):t("netDeficit"),
+    FM("B"+incTotalRow+"-B"+expTotalRow,ie.net)]});
+  return sheetSpec("income",sn("income"),t("accIncomeExpense"),
+    [t("thHead"),t("thAmount")],[52,20],rows,{filter:false});}
+function xlCashBook(f){
+  var entries=cashbookEntries().filter(function(e){
+    return f.branch==="all"||e.branch===f.branch;});
+  function channelAmounts(e){
+    if(e.channel==="transfer"){
+      if(f.channel==="all")return{receipt:e.receipt,payment:e.payment};
+      if(f.channel===e.from)return{receipt:0,payment:e.payment};
+      if(f.channel===e.to)return{receipt:e.receipt,payment:0};
+      return null;}
+    if(f.channel!=="all"&&e.channel!==f.channel)return null;
+    return{receipt:e.receipt,payment:e.payment};}
+  var opening=f.branch==="all"?
+    (f.channel==="all"?(openingBalances.Cash+openingBalances.Bank+
+      openingBalances.bKash+openingBalances.Nagad):openingBalances[f.channel]):0;
+  entries.forEach(function(e){
+    if(e.date<f.from){var a=channelAmounts(e);if(a)opening+=a.receipt-a.payment;}});
+  var list=[],balance=opening,totR=0,totP=0;
+  entries.forEach(function(e){
+    if(!inRange(e.date,f))return;
+    var a=channelAmounts(e);if(!a)return;
+    balance+=a.receipt-a.payment;totR+=a.receipt;totP+=a.payment;
+    list.push({e:e,receipt:a.receipt,payment:a.payment,balance:balance});});
+  var rows=[{kind:"total",cells:[t("openingBalance"),"","","","", "",M(opening)]}];
+  list.forEach(function(x,i){
+    var r=R0+1+i;
+    rows.push({kind:"data",cells:[D(x.e.date),x.e.desc,x.e.voucher,
+      x.e.channel==="transfer"?(channelLabel(x.e.from)+" → "+channelLabel(x.e.to)):
+        channelLabel(x.e.channel),
+      x.receipt?M(x.receipt):"",x.payment?M(x.payment):"",
+      FM("G"+(r-1)+"+E"+r+"-F"+r,x.balance)]});});
+  var first=R0+1,last=R0+list.length,closeRow=last+1;
+  rows.push({kind:"total",cells:[t("closingBalance"),"","","",
+    sumF("E",first,last,totR),sumF("F",first,last,totP),
+    FM("G"+R0+"+E"+closeRow+"-F"+closeRow,balance)]});
+  return sheetSpec("cashbook",sn("cashbook"),t("accCashBook"),
+    [t("thDate"),t("thDescription"),t("thVoucher"),t("thMethod"),
+     t("thReceipt"),t("thPayment"),t("thBalance")],
+    [14,58,14,18,16,16,18],rows,
+    {note:t("totalReceipts")+": "+money(totR)+" · "+t("totalPayments")+": "+money(totP)});}
+function xlBranch(f){
+  var list=branches.filter(function(b){return f.branch==="all"||b.id===f.branch;});
+  var tot={m:0,disb:0,coll:0,due:0,over:0,sav:0,sched:0,collDue:0};
+  var rows=list.map(function(b,i){
+    var bm=members.filter(function(m){return m.branch===b.id;});
+    var bl=loans.filter(function(l){var m=memberById(l.memberId);return m&&m.branch===b.id;});
+    var disb=bl.filter(function(l){return inRange(l.start,f);})
+      .reduce(function(s,l){return s+l.principal;},0);
+    var coll=payments.filter(function(p){var m=memberById(p.memberId);
+        return p.status==="approved"&&inRange(p.date,f)&&m&&m.branch===b.id;})
+      .reduce(function(s,p){return s+p.amount;},0);
+    var due=bl.reduce(function(s,l){return s+loanDue(l);},0);
+    var over=0,sched=0,collDue=0;
+    bl.forEach(function(l){l.installments.forEach(function(x){
+      if(x.due<f.to){sched+=x.amount;
+        if(x.status==="paid")collDue+=x.amount;else over+=x.amount;}});});
+    var sav=bm.reduce(function(s,m){return s+m.savings;},0);
+    var rec=sched?collDue/sched:0,r=R0+i;
+    tot.m+=bm.length;tot.disb+=disb;tot.coll+=coll;tot.due+=due;tot.over+=over;
+    tot.sav+=sav;tot.sched+=sched;tot.collDue+=collDue;
+    return{kind:"data",cells:[{v:L(b.name),b:true},I(bm.length),M(disb),M(coll),
+      M(due),M(over),M(sav),M(sched),M(collDue),
+      FM('IF(H'+r+'=0,"",I'+r+'/H'+r+')',rec,"pct")]};});
+  var last=R0+rows.length-1,tr=last+1;
+  var totRec=tot.sched?tot.collDue/tot.sched:0;
+  rows.push({kind:"total",cells:[t("grandTotal"),
+    sumF("B",R0,last,tot.m,"int"),sumF("C",R0,last,tot.disb),
+    sumF("D",R0,last,tot.coll),sumF("E",R0,last,tot.due),
+    sumF("F",R0,last,tot.over),sumF("G",R0,last,tot.sav),
+    sumF("H",R0,last,tot.sched),sumF("I",R0,last,tot.collDue),
+    FM('IF(H'+tr+'=0,"",I'+tr+'/H'+tr+')',totRec,"pct")]});
+  return sheetSpec("branch",sn("branch"),t("accBranchSummary"),
+    [t("thBranch"),t("totalMembers"),t("thDisbursed"),t("thCollected"),
+     t("dueNow"),t("thOverdueAmt"),t("savings"),t("thScheduled"),
+     t("thCollectedDue"),t("recoveryRate")],
+    [26,13,16,16,16,16,16,17,19,14],rows);}
+function xlLedger(f){
+  if(!memberById(accMemberId)&&members.length)accMemberId=members[0].id;
+  var m=memberById(accMemberId),loan=m?loanOf(m.id):null,events=[];
+  if(m)events.push({date:loan?loan.start:daysAgo(180),order:0,
+    desc:t("descOpeningSavings"),principal:0,charge:0,savings:savingsOpening[m.id]||0,
+    loanDelta:0,savingsDelta:savingsOpening[m.id]||0});
+  if(loan)events.push({date:loan.start,order:1,
+    desc:t("descLoanTaken")+" — "+loanTypeName(loan.type)+" ("+money(loan.principal)+
+      " + "+num(loan.charge)+"%)",
+    principal:0,charge:0,savings:0,loanDelta:loan.total,savingsDelta:0});
+  payments.filter(function(p){return m&&p.memberId===m.id&&p.status==="approved";})
+    .forEach(function(p){var sp=splitAmt(loanById(p.loanId),p.amount);
+      events.push({date:p.date,order:2,
+        desc:t("descCollection")+" — "+t("thWeek")+" "+num(p.week||"")+
+          " ("+methodLabel(p.method)+")",
+        principal:sp.principal,charge:sp.charge,savings:p.savingsAmt||0,
+        loanDelta:-p.amount,savingsDelta:p.savingsAmt||0});});
+  savingsWithdrawals.filter(function(w){return m&&w.memberId===m.id;})
+    .forEach(function(w){events.push({date:w.date,order:3,
+      desc:t("descSavingsWithdraw"),principal:0,charge:0,savings:-w.amount,
+      loanDelta:0,savingsDelta:-w.amount});});
+  events.sort(function(a,b){return a.date-b.date||a.order-b.order;});
+  var loanBal=0,savBal=0;
+  events.forEach(function(e){loanBal+=e.loanDelta;savBal+=e.savingsDelta;
+    e.loanBal=loanBal;e.savBal=savBal;});
+  var shown=events.filter(function(e){return inRange(e.date,f);});
+  /* Balances before the shown window, so running-balance formulas stay true */
+  var preLoan=0,preSav=0;
+  events.forEach(function(e){if(!inRange(e.date,f)&&e.date<f.from){
+    preLoan=e.loanBal;preSav=e.savBal;}});
+  var rows=[{kind:"total",cells:["",t("openingBalance"),"","","",
+    M(preLoan),M(preSav),M(preLoan),M(preSav)]}];
+  shown.forEach(function(e,i){
+    var r=R0+1+i;
+    rows.push({kind:"data",cells:[D(e.date),e.desc,
+      e.principal?M(e.principal):"",e.charge?M(e.charge):"",
+      e.savings?M(e.savings):"",M(e.loanDelta),M(e.savingsDelta),
+      FM("H"+(r-1)+"+F"+r,e.loanBal),FM("I"+(r-1)+"+G"+r,e.savBal)]});});
+  var title=t("accLedger")+(m?" — "+L(m.name)+" ("+branchName(m.branch)+")":"");
+  return sheetSpec("ledger",sn("ledger"),title,
+    [t("thDate"),t("thDescription"),t("thPrincipal"),t("thChargeAmt"),
+     t("thSavingsDep"),t("thLoanChange"),t("thSavingsChange"),
+     t("thLoanBalance"),t("thSavingsBalance")],
+    [14,52,15,15,15,16,16,17,17],rows,{note:t("ledgerNote")});}
+function xlExpense(f){
+  var list=expenseEntries.filter(function(e){
+      return inRange(e.date,f)&&(f.branch==="all"||e.branch===f.branch);})
+    .slice().sort(function(a,b){return b.date-a.date;});
+  var tot=list.reduce(function(s,e){return s+e.amount;},0);
+  var rows=list.map(function(e){
+    return{kind:"data",cells:[D(e.date),headLabel(expenseHeads,e.head),
+      branchName(e.branch),channelLabel(e.paidFrom),e.voucher,M(e.amount),e.note]};});
+  var last=R0+rows.length-1;
+  rows.push({kind:"total",cells:[t("grandTotal"),"","","","",
+    sumF("F",R0,last,tot),""]});
+  return sheetSpec("expense",sn("expense"),t("accExpenseEntry"),
+    [t("thDate"),t("thHead"),t("thBranch"),t("fPaidFrom"),t("thVoucher"),
+     t("thAmount"),t("fNote")],
+    [14,34,24,16,14,16,30],rows);}
+function xlTrial(f){
+  var bal=channelBalances();
+  var principalOutstanding=loans.reduce(function(s,l){
+    return s+(l.principal-splitAmt(l,loanPaid(l)).principal);},0);
+  var assets=[[t("assetCash"),bal.Cash],[t("assetBank"),bal.Bank],
+    [t("assetMobile"),bal.bKash+bal.Nagad],
+    [t("assetLoanPrincipal"),principalOutstanding],[t("assetFixed"),fixedAssets]];
+  var totalAssets=assets.reduce(function(s,r){return s+r[1];},0);
+  var savings=members.reduce(function(s,m){return s+m.savings;},0);
+  var provision=expenseEntries.filter(function(e){return e.head==="provision";})
+    .reduce(function(s,e){return s+e.amount;},0);
+  var surplus=incomeExpense(allTimeFilter()).net;
+  var fund=totalAssets-savings-provision-surplus;
+  var liabs=[[t("liabSavings"),savings],[t("liabProvision"),provision],
+    [t("liabFund"),fund],[t("liabSurplus"),surplus]];
+  var totalLiabs=liabs.reduce(function(s,r){return s+r[1];},0);
+  var rows=[],r=R0;
+  rows.push({kind:"section",cells:[t("assetsWord")]});r++;
+  var aFirst=r;
+  assets.forEach(function(x){rows.push({kind:"data",cells:[x[0],M(x[1])]});r++;});
+  var aTot=r;
+  rows.push({kind:"total",cells:[t("totalAssets"),sumF("B",aFirst,r-1,totalAssets)]});r++;
+  rows.push({kind:"section",cells:[t("liabilitiesWord")]});r++;
+  var lFirst=r;
+  liabs.forEach(function(x){rows.push({kind:"data",cells:[x[0],M(x[1])]});r++;});
+  var lTot=r;
+  rows.push({kind:"total",cells:[t("totalLiabilities"),sumF("B",lFirst,r-1,totalLiabs)]});r++;
+  var diffRow=r;
+  rows.push({kind:"total",cells:[t("trialDiff"),
+    FM("B"+aTot+"-B"+lTot,totalAssets-totalLiabs)]});r++;
+  rows.push({kind:"data",cells:[{v:t("trialCheck"),b:true},
+    FM('IF(B'+diffRow+'=0,"'+t("trialCheckOk")+'","'+t("trialCheckBad")+'")',
+      totalAssets===totalLiabs?t("trialCheckOk"):t("trialCheckBad"),"text")]});
+  return sheetSpec("trial",sn("trial"),t("accTrial"),
+    [t("thHead"),t("thAmount")],[52,22],rows,
+    {filter:false,note:t("trialNote")});}
+function xlBranchReport(f){
+  var tot={m:0,disb:0,due:0,coll:0};
+  var rows=branches.map(function(b){
+    var bm=members.filter(function(m){return m.branch===b.id;});
+    var bl=loans.filter(function(l){var m=memberById(l.memberId);return m&&m.branch===b.id;});
+    var disb=bl.reduce(function(s,l){return s+l.principal;},0);
+    var due=bl.reduce(function(s,l){return s+loanDue(l);},0);
+    var coll=bl.reduce(function(s,l){return s+loanPaid(l);},0);
+    tot.m+=bm.length;tot.disb+=disb;tot.due+=due;tot.coll+=coll;
+    return{kind:"data",cells:[{v:L(b.name),b:true},I(bm.length),M(disb),M(due),M(coll)]};});
+  var last=R0+rows.length-1;
+  rows.push({kind:"total",cells:[t("grandTotal"),sumF("B",R0,last,tot.m,"int"),
+    sumF("C",R0,last,tot.disb),sumF("D",R0,last,tot.due),sumF("E",R0,last,tot.coll)]});
+  return sheetSpec("branchReport",sn("branchReport"),t("branchReport"),
+    [t("thBranch"),t("totalMembers"),t("thDisbursed"),t("totalDue"),t("thCollected")],
+    [28,16,18,18,18],rows);}
+var XL_BUILDERS={overview:xlOverview,collection:xlCollection,disburse:xlDisburse,
+  outstanding:xlOutstanding,savings:xlSavings,income:xlIncome,cashbook:xlCashBook,
+  branch:xlBranch,ledger:xlLedger,expense:xlExpense,trial:xlTrial,
+  branchReport:xlBranchReport};
+var ALL_REPORT_KEYS=["overview","collection","disburse","outstanding","savings",
+  "income","cashbook","branch","ledger","expense","trial"];
+function downloadXlsx(sheets,f,filename){
+  var bytes=buildXlsx(sheets,f);
+  downloadFile(filename,new Blob([bytes],
+    {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));}
+function downloadReportExcel(key){
+  var f=accFilters();
+  downloadXlsx([XL_BUILDERS[key](f)],f,
+    SHEET_FILES[key]+"-"+isoDate(new Date())+".xlsx");}
+function downloadAllReportsExcel(){
+  var f=accFilters();
+  downloadXlsx(ALL_REPORT_KEYS.map(function(k){return XL_BUILDERS[k](f);}),f,
+    "polli-bkash-all-reports-"+isoDate(new Date())+".xlsx");}
+
+/* ================= Amount in words ================= */
+var BN_ONES=["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ",
+"এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","ঊনিশ","বিশ",
+"একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ","সাতাশ","আটাশ","ঊনত্রিশ","ত্রিশ",
+"একত্রিশ","বত্রিশ","তেত্রিশ","চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","ঊনচল্লিশ","চল্লিশ",
+"একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ","পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","ঊনপঞ্চাশ","পঞ্চাশ",
+"একান্ন","বাহান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন","ছাপ্পান্ন","সাতান্ন","আটান্ন","ঊনষাট","ষাট",
+"একষট্টি","বাষট্টি","তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি","ঊনসত্তর","সত্তর",
+"একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর","পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","ঊনআশি","আশি",
+"একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি","আটাশি","ঊননব্বই","নব্বই",
+"একানব্বই","বিরানব্বই","তিরানব্বই","চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"];
+function bnWords(n){
+  n=Math.round(Math.abs(n));
+  if(n===0)return BN_ONES[0];
+  var parts=[];
+  var crore=Math.floor(n/10000000);n%=10000000;
+  var lakh=Math.floor(n/100000);n%=100000;
+  var hajar=Math.floor(n/1000);n%=1000;
+  var sho=Math.floor(n/100);n%=100;
+  if(crore)parts.push(bnWords(crore)+" কোটি");
+  if(lakh)parts.push(BN_ONES[lakh]+" লক্ষ");
+  if(hajar)parts.push(BN_ONES[hajar]+" হাজার");
+  if(sho)parts.push(BN_ONES[sho]+"শত");
+  if(n)parts.push(BN_ONES[n]);
+  return parts.join(" ");}
+var EN_ONES=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine",
+"Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen",
+"Eighteen","Nineteen"];
+var EN_TENS=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+function enUnder1000(n){
+  var parts=[];
+  if(n>=100){parts.push(EN_ONES[Math.floor(n/100)]+" hundred");n%=100;}
+  if(n>=20){parts.push(EN_TENS[Math.floor(n/10)]+(n%10?"-"+EN_ONES[n%10].toLowerCase():""));}
+  else if(n>0)parts.push(EN_ONES[n]);
+  return parts.join(" ");}
+function enWords(n){
+  n=Math.round(Math.abs(n));
+  if(n===0)return "Zero";
+  var scales=[[10000000,"crore"],[100000,"lakh"],[1000,"thousand"]];
+  var parts=[];
+  scales.forEach(function(s){
+    if(n>=s[0]){parts.push(enWords(Math.floor(n/s[0]))+" "+s[1]);n%=s[0];}});
+  if(n)parts.push(enUnder1000(n));
+  return parts.join(" ");}
+function amountInWords(amount){
+  return lang==="bn"?(bnWords(amount)+" টাকা মাত্র"):
+    (enWords(amount)+" taka only");}
+
+/* ================= PDF money receipt ================= */
+function receiptData(p){
+  var m=memberById(p.memberId),loan=loanById(p.loanId);
+  var sp=splitAmt(loan,p.amount),sav=p.savingsAmt||0;
+  return{p:p,m:m,principal:sp.principal,charge:sp.charge,savings:sav,
+    total:p.amount+sav};}
+function drawReceiptCanvas(p){
+  var d=receiptData(p),m=d.m;
+  var W=1754,H=1240; /* A5 landscape at ~212 dpi */
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var x=cv.getContext("2d");
+  var GREEN="#14532d",DEEP="#0d3b21",GOLD="#c98f1b",INK="#22271f",MUT="#5c665c",LINE="#b9c2b6";
+  var FONT='"Hind Siliguri","Noto Sans Bengali",sans-serif';
+  x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
+  x.strokeStyle=GREEN;x.lineWidth=5;x.strokeRect(26,26,W-52,H-52);
+  x.strokeStyle=GOLD;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);
+  /* header band */
+  x.fillStyle=GREEN;x.fillRect(40,40,W-80,168);
+  x.fillStyle="#ffffff";x.textAlign="center";
+  x.font="700 62px "+FONT;
+  x.fillText(t("orgName"),W/2,122);
+  x.font="400 30px "+FONT;x.fillStyle="#d7e6da";
+  x.fillText(t("footerAddr")+" · "+t("helpline")+": 09612-345678",W/2,172);
+  /* title pill */
+  var title=t("moneyReceipt");
+  x.font="700 40px "+FONT;
+  var tw=x.measureText(title).width+90;
+  x.fillStyle="#fbf3df";x.strokeStyle=GOLD;x.lineWidth=3;
+  var px=(W-tw)/2,py=238;
+  x.beginPath();
+  if(x.roundRect)x.roundRect(px,py,tw,68,34);else x.rect(px,py,tw,68);
+  x.fill();x.stroke();
+  x.fillStyle=DEEP;x.fillText(title,W/2,py+48);
+  /* meta lines */
+  x.textAlign="left";x.fillStyle=INK;
+  var lx=110,rx=W/2+70,y=392,lh=56;
+  function meta(cx,cy,label,value){
+    x.font="600 31px "+FONT;x.fillStyle=MUT;
+    x.fillText(label+":",cx,cy);
+    var lw=x.measureText(label+": ").width;
+    x.font="700 33px "+FONT;x.fillStyle=INK;
+    x.fillText(value,cx+lw,cy);}
+  meta(lx,y,t("memberWord"),m?L(m.name):"");
+  meta(rx,y,t("receiptNo"),"PBF-"+num(p.id));
+  meta(lx,y+lh,t("memberId"),"PBF-"+num(1000+(m?m.id:0)));
+  meta(rx,y+lh,t("thDate"),fmtDate(p.date));
+  meta(lx,y+lh*2,t("thCentre"),
+    (m?branchName(m.branch):"")+" · "+t("centreWord")+"-"+num(m?m.id:""));
+  meta(rx,y+lh*2,t("thWeek"),p.week?num(p.week):"—");
+  meta(lx,y+lh*3,t("mobile"),num(m?m.mobile:""));
+  meta(rx,y+lh*3,t("thMethod"),methodLabel(p.method)+(p.trxid?" · "+p.trxid:""));
+  /* amount table */
+  var tx=110,twid=W-220,ty=660;
+  var cols=[tx,tx+twid*0.62,tx+twid];
+  x.fillStyle=GREEN;x.fillRect(tx,ty,twid,58);
+  x.fillStyle="#ffffff";x.font="700 32px "+FONT;
+  x.textAlign="left";x.fillText(t("thDescription"),cols[0]+24,ty+40);
+  x.textAlign="right";x.fillText(t("thAmount")+" (৳)",cols[2]-24,ty+40);
+  var rows=[[t("thPrincipal"),d.principal],[t("thChargeAmt"),d.charge],
+    [t("thSavingsDep"),d.savings]];
+  var ry=ty+58;
+  rows.forEach(function(rw,i){
+    if(i%2===0){x.fillStyle="#f4f8f4";x.fillRect(tx,ry,twid,54);}
+    x.strokeStyle=LINE;x.lineWidth=1.5;x.strokeRect(tx,ry,twid,54);
+    x.beginPath();x.moveTo(cols[1],ry);x.lineTo(cols[1],ry+54);x.stroke();
+    x.fillStyle=INK;x.font="500 32px "+FONT;x.textAlign="left";
+    x.fillText(rw[0],cols[0]+24,ry+38);
+    x.textAlign="right";x.fillText(num(rw[1]),cols[2]-24,ry+38);
+    ry+=54;});
+  x.fillStyle="#e3efe5";x.fillRect(tx,ry,twid,62);
+  x.strokeStyle=GREEN;x.lineWidth=2.5;x.strokeRect(tx,ry,twid,62);
+  x.beginPath();x.moveTo(cols[1],ry);x.lineTo(cols[1],ry+62);x.stroke();
+  x.fillStyle=DEEP;x.font="700 36px "+FONT;x.textAlign="left";
+  x.fillText(t("thTotal"),cols[0]+24,ry+43);
+  x.textAlign="right";x.fillText(num(d.total),cols[2]-24,ry+43);
+  ry+=62;
+  /* amount in words */
+  x.textAlign="left";x.font="600 31px "+FONT;x.fillStyle=MUT;
+  x.fillText(t("amountWords")+":",tx,ry+52);
+  var wlw=x.measureText(t("amountWords")+": ").width;
+  x.font="700 33px "+FONT;x.fillStyle=INK;
+  x.fillText(amountInWords(d.total),tx+wlw,ry+52);
+  /* signatures */
+  var sy=H-150;
+  x.strokeStyle=INK;x.lineWidth=2;
+  x.beginPath();x.moveTo(lx,sy);x.lineTo(lx+430,sy);x.stroke();
+  x.beginPath();x.moveTo(W-110-430,sy);x.lineTo(W-110,sy);x.stroke();
+  x.font="600 29px "+FONT;x.fillStyle=MUT;x.textAlign="left";
+  x.fillText(t("memberSig"),lx,sy+42);
+  x.textAlign="right";
+  x.fillText(t("thReceivedBy")+": "+(p.receivedBy?L(p.receivedBy):""),W-110,sy+42);
+  /* demo note */
+  x.textAlign="center";x.font="500 25px "+FONT;x.fillStyle=MUT;
+  x.fillText(t("demoNote"),W/2,H-72);
+  return cv;}
+function pdfFromJpeg(jpeg,imgW,imgH){
+  var pageW=595.28,pageH=420.94; /* A5 landscape in points */
+  var enc=new TextEncoder(),parts=[],offsets=[],pos=0;
+  function push(data){
+    var b=(typeof data==="string")?enc.encode(data):data;
+    parts.push(b);pos+=b.length;}
+  function obj(n,body){
+    offsets[n]=pos;push(n+" 0 obj\n");push(body);push("\nendobj\n");}
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+
+    "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
+  offsets[4]=pos;
+  push("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+imgW+
+    " /Height "+imgH+" /ColorSpace /DeviceRGB /BitsPerComponent 8 "+
+    "/Filter /DCTDecode /Length "+jpeg.length+" >>\nstream\n");
+  push(jpeg);push("\nendstream\nendobj\n");
+  var content="q "+pageW+" 0 0 "+pageH+" 0 0 cm /Im1 Do Q";
+  obj(5,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+  var xrefPos=pos;
+  var xref="xref\n0 6\n0000000000 65535 f \n";
+  for(var i=1;i<=5;i++){
+    var s=String(offsets[i]);
+    while(s.length<10)s="0"+s;
+    xref+=s+" 00000 n \n";}
+  push(xref+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF");
+  var out=new Uint8Array(pos),p2=0;
+  parts.forEach(function(b){out.set(b,p2);p2+=b.length;});
+  return out;}
+function buildReceiptPdf(p){
+  var fontsReady=(document.fonts&&document.fonts.load)?
+    Promise.all([document.fonts.load('700 40px "Hind Siliguri"'),
+      document.fonts.load('500 32px "Hind Siliguri"')]).catch(function(){}):
+    Promise.resolve();
+  return fontsReady.then(function(){
+    var cv=drawReceiptCanvas(p);
+    return new Promise(function(resolve,reject){
+      cv.toBlob(function(blob){
+        if(!blob){reject(new Error("canvas"));return;}
+        blob.arrayBuffer().then(function(buf){
+          resolve(new Blob([pdfFromJpeg(new Uint8Array(buf),cv.width,cv.height)],
+            {type:"application/pdf"}));},reject);
+      },"image/jpeg",0.92);});});}
+function downloadReceiptPdf(p){
+  return buildReceiptPdf(p).then(function(blob){
+    downloadFile("receipt-PBF-"+p.id+".pdf",blob);});}
 </script>
 
 <script>
@@ -2171,7 +2933,7 @@ document.addEventListener("click",function(e){
       var loan=loans.filter(function(l){return l.id===p2.loanId;})[0];
       if(loan)applyPayment(loan,p2.amount);
       p2.status="approved";p2.date=new Date();
-      renderAdmin();renderMember();toast(t("toastApproved"));}return;}
+      renderAdmin();renderMember();toast(t("toastApproved"));showReceipt(p2);}return;}
   var rj=e.target.closest("[data-reject]");
   if(rj){var p3=payments.filter(function(x){return x.id===Number(rj.getAttribute("data-reject"));})[0];
     if(p3){p3.status="rejected";renderAdmin();renderMember();toast(t("toastRejected"));}return;}
@@ -2192,27 +2954,28 @@ function showReceipt(p){
     '<div class="spec"><span>'+t("thDate")+"</span><b>"+fmtDate(p.date)+"</b></div>"+
     '<div class="spec"><span>'+t("thMethod")+"</span><b>"+esc(methodLabel(p.method))+"</b></div>"+
     (p.trxid?'<div class="spec"><span>TrxID</span><b>'+esc(p.trxid)+"</b></div>":"")+
-    '<div class="spec"><span>'+t("thAmount")+'</span><b style="font-size:1.15rem;color:var(--green)">'+
-    money(p.amount)+"</b></div>";
+    (function(){var d=receiptData(p);return ''+
+    '<div class="spec"><span>'+t("thPrincipal")+"</span><b>"+money(d.principal)+"</b></div>"+
+    '<div class="spec"><span>'+t("thChargeAmt")+"</span><b>"+money(d.charge)+"</b></div>"+
+    '<div class="spec"><span>'+t("thSavingsDep")+"</span><b>"+money(d.savings)+"</b></div>"+
+    '<div class="spec"><span>'+t("thTotal")+'</span><b style="font-size:1.15rem;color:var(--green)">'+
+    money(d.total)+"</b></div>"+
+    '<div class="spec"><span>'+t("amountWords")+"</span><b>"+esc(amountInWords(d.total))+"</b></div>";})();
   $("modalBg").classList.remove("hidden");
 }
 $("modalClose").addEventListener("click",function(){$("modalBg").classList.add("hidden");});
 $("modalBg").addEventListener("click",function(e){
   if(e.target===$("modalBg"))$("modalBg").classList.add("hidden");});
 function downloadFile(name,content,type){
-  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var blob=(content instanceof Blob)?content:
+    new Blob([content],{type:type||"text/plain;charset=utf-8"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
 $("receiptDownload").addEventListener("click",function(){
-  if(!receiptPay)return;var p=receiptPay,m=memberById(p.memberId);
-  downloadFile("receipt-PBF-"+p.id+".txt",
-    t("orgName")+"\n"+t("receiptTitle")+" (DEMO)\n----------------------\n"+
-    t("receiptNo")+": PBF-"+p.id+"\n"+t("memberWord")+": "+(m?L(m.name):"")+
-    "\n"+t("mobile")+": "+(m?m.mobile:"")+"\n"+t("thDate")+": "+fmtDate(p.date)+
-    "\n"+t("thMethod")+": "+methodLabel(p.method)+
-    (p.trxid?"\nTrxID: "+p.trxid:"")+"\n"+t("thAmount")+": "+money(p.amount)+"\n");
+  if(!receiptPay)return;
+  downloadReceiptPdf(receiptPay);
 });
 
 $("adminSide").addEventListener("click",function(e){
@@ -2250,11 +3013,13 @@ $("cashForm").addEventListener("submit",function(e){
   if(!loan||loanDue(loan)<=0){toast(t("toastNoLoan"));return;}
   var wk=nextInst(loan)?nextInst(loan).week:"";
   applyPayment(loan,amt);paySeq++;
-  payments.push({id:paySeq,memberId:mid,loanId:loan.id,amount:amt,method:"Cash",
+  var cashPay={id:paySeq,memberId:mid,loanId:loan.id,amount:amt,method:"Cash",
     trxid:"",date:new Date(),status:"approved",
     week:wk,savingsAmt:0,
-    receivedBy:collectorFor(mid)});
+    receivedBy:collectorFor(mid)};
+  payments.push(cashPay);
   $("cashAmount").value="";renderAdmin();renderMember();toast(t("toastCash"));
+  showReceipt(cashPay);
 });
 $("addNewsForm").addEventListener("submit",function(e){
   e.preventDefault();
@@ -2280,17 +3045,10 @@ $("addGalleryForm").addEventListener("submit",function(e){
   e.target.reset();
 });
 $("downloadReport").addEventListener("click",function(){
-  var rows=[[t("thBranch"),t("totalMembers"),t("thDisbursed"),t("totalDue"),t("thCollected")]];
-  branches.forEach(function(b){
-    var bm=members.filter(function(m){return m.branch===b.id;});
-    var bl=loans.filter(function(l){var m=memberById(l.memberId);return m&&m.branch===b.id;});
-    rows.push([L(b.name),bm.length,
-      bl.reduce(function(s,l){return s+l.principal;},0),
-      bl.reduce(function(s,l){return s+loanDue(l);},0),
-      bl.reduce(function(s,l){return s+loanPaid(l);},0)]);
-  });
-  downloadFile("polli-bkash-report.csv",
-    "\ufeff"+rows.map(function(r){return r.join(",");}).join("\n"),"text/csv;charset=utf-8");
+  downloadReportExcel("branchReport");
+});
+$("allExcelBtn").addEventListener("click",function(){
+  downloadAllReportsExcel();
 });
 
 applyLang();
