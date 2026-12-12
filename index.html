@@ -171,6 +171,14 @@ footer a{color:#e8c97a}
 .tabs button.on{background:var(--green);color:#fff}
 .sample-box{background:var(--amberbg);border:1px dashed #c9a44a;padding:11px 14px;margin-bottom:15px;font-size:.95rem}
 .sample-box code{font-family:ui-monospace,monospace;font-weight:700}
+.help-text{color:var(--muted);font-size:.9rem;margin:12px 0 0;line-height:1.55}
+.link-btn{background:none;border:0;color:var(--green2);font-weight:700;padding:6px 2px;min-height:36px;text-decoration:underline}
+.sms-box{background:#eef3ee;border:1px solid #c8d8ca;border-radius:10px;padding:12px 14px;margin:13px 0;font-size:.94rem;white-space:pre-line}
+.sms-box b{display:block;margin-bottom:5px;color:var(--green)}
+.otp-box{background:var(--amberbg);border:1px dashed #c9a44a;padding:11px 14px;margin-bottom:13px;font-size:.95rem}
+.otp-box code{font-family:ui-monospace,monospace;font-weight:700;font-size:1.15rem;letter-spacing:2px}
+.modal.wide{max-width:560px;max-height:92vh;overflow:auto}
+.cred-note{background:var(--bluebg);border:1px solid #c3d9ea;padding:11px 14px;font-size:.93rem;margin-bottom:14px}
 .field{margin-bottom:13px}
 .err{background:var(--redbg);color:var(--red);border:1px solid #f0c4c0;padding:9px 13px;font-weight:600;margin-bottom:13px}
 .dash-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;
@@ -276,6 +284,7 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
   .helpline{display:none}
 }
 @media(max-width:600px){
+  .modal.wide{padding:16px}.modal.wide .receipt{padding:12px}
   .g3,.g4,.g2,.gallery{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .logo b{font-size:1.3rem}.logo-mark{width:48px;height:48px}
@@ -468,7 +477,30 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
       <div class="field"><label data-i="password"></label>
         <input id="mPass" aria-label="Password" type="password" autocomplete="current-password" value="1234"></div>
       <button class="btn" style="width:100%" type="submit" data-i="loginBtn"></button>
+      <div style="text-align:right"><button type="button" class="link-btn" id="forgotLink" data-i="forgotPass"></button></div>
+      <p class="help-text" data-i="loginHelpMember"></p>
     </form>
+    <div id="forgotPanel" class="hidden">
+      <h3 style="margin:0 0 4px;color:var(--green)" data-i="forgotTitle"></h3>
+      <p style="color:var(--muted);margin:0 0 14px" data-i="forgotText"></p>
+      <div id="forgotErr" class="err hidden"></div>
+      <form id="forgotForm">
+        <div class="field"><label data-i="mobile"></label>
+          <input id="fpMobile" aria-label="Mobile number for password reset" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+        <button class="btn ghost" style="width:100%" type="submit" data-i="sendOtp"></button>
+      </form>
+      <form id="otpForm" class="hidden" style="margin-top:14px">
+        <div class="otp-box"><span data-i="otpDemoNote"></span><br><code id="otpShown"></code></div>
+        <div class="field"><label data-i="otpCode"></label>
+          <input id="fpOtp" aria-label="OTP code" inputmode="numeric" autocomplete="one-time-code"></div>
+        <div class="field"><label data-i="newPassword"></label>
+          <input id="fpNew" aria-label="New password" type="password" autocomplete="new-password"></div>
+        <div class="field"><label data-i="confirmPassword"></label>
+          <input id="fpConfirm" aria-label="Confirm new password" type="password" autocomplete="new-password"></div>
+        <button class="btn" style="width:100%" type="submit" data-i="resetPasswordBtn"></button>
+      </form>
+      <button type="button" class="link-btn" id="forgotBack" data-i="backToLogin"></button>
+    </div>
     <form id="adminLoginForm" class="hidden">
       <div class="sample-box"><b data-i="sampleAdmin"></b><br>
         <span data-i="username"></span>: <code>admin</code><br>
@@ -478,8 +510,26 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
       <div class="field"><label data-i="password"></label>
         <input id="aPass" aria-label="Admin password" type="password" autocomplete="current-password" value="admin123"></div>
       <button class="btn" style="width:100%" type="submit" data-i="loginBtn"></button>
+      <p class="help-text" data-i="loginHelpAdmin"></p>
     </form>
     <button class="btn ghost" style="width:100%;margin-top:12px" id="backHome" data-i="backHome"></button>
+  </div></div>
+</main>
+
+<main id="changePassView" class="view hidden">
+  <div class="wrap"><div class="login-box card">
+    <h2 style="margin:0 0 4px" data-i="changePassTitle"></h2>
+    <p style="color:var(--muted);margin:0 0 6px" id="changePassWho"></p>
+    <p style="margin:0 0 16px" id="changePassText"></p>
+    <div id="changeErr" class="err hidden"></div>
+    <form id="changePassForm">
+      <div class="field"><label data-i="newPassword"></label>
+        <input id="cpNew" aria-label="New password" type="password" autocomplete="new-password"></div>
+      <div class="field"><label data-i="confirmPassword"></label>
+        <input id="cpConfirm" aria-label="Confirm new password" type="password" autocomplete="new-password"></div>
+      <button class="btn" style="width:100%" type="submit" data-i="setPasswordBtn"></button>
+    </form>
+    <button class="btn ghost" style="width:100%;margin-top:12px" id="changeCancel" data-i="logout"></button>
   </div></div>
 </main>
 
@@ -535,8 +585,8 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
 <main id="adminView" class="view hidden">
   <div class="wrap">
     <div class="dash-head">
-      <div class="avatar">অ্যা</div>
-      <div><h2 data-i="adminTitle"></h2><p data-i="adminSub"></p></div>
+      <div class="avatar" id="adminAvatar">অ্যা</div>
+      <div><h2 id="adminHeadTitle"></h2><p id="adminHeadSub"></p></div>
       <button class="btn ghost small" style="margin-left:auto" id="adminLogout" data-i="logout"></button>
     </div>
     <div class="admin-layout">
@@ -571,10 +621,11 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
             <div class="field" style="margin:0"><label data-i="searchMember"></label>
               <input id="memberSearch" aria-label="Search member" data-ph="searchPh"></div>
           </div>
+          <div class="cred-note" data-i="pinResetNote"></div>
           <div class="card" style="margin-bottom:16px"><div class="tbl-wrap"><table>
-            <thead><tr><th data-i="thMember"></th><th data-i="mobile"></th><th data-i="thBranch"></th><th data-i="thLoan"></th><th data-i="dueNow"></th></tr></thead>
+            <thead><tr><th data-i="thMember"></th><th data-i="loginId"></th><th data-i="thBranch"></th><th data-i="thLoan"></th><th data-i="dueNow"></th><th data-i="thAction"></th></tr></thead>
             <tbody id="membersBody"></tbody></table></div></div>
-          <div class="card"><h3 data-i="addMember"></h3>
+          <div class="card"><h3 data-i="addMember"></h3><p data-i="addMemberNote"></p>
             <form id="addMemberForm"><div class="form-grid">
               <div class="field"><label data-i="fName"></label><input id="nmName" aria-label="Member name" required></div>
               <div class="field"><label data-i="mobile"></label><input id="nmMobile" aria-label="Member mobile" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
@@ -695,10 +746,20 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
 
         <section class="panel hidden" id="panel-staff" style="padding:0">
           <h3 class="panel-title" data-i="staffTitle"></h3>
-          <div class="card"><p data-i="staffNote"></p>
+          <div class="cred-note" data-i="superAdminNote"></div>
+          <div class="card" style="margin-bottom:16px"><p data-i="staffNote"></p>
             <div class="tbl-wrap"><table><thead><tr>
-              <th data-i="thStaff"></th><th data-i="thRole"></th><th data-i="thBranch"></th><th data-i="thPermission"></th>
+              <th data-i="thStaff"></th><th data-i="thUsername"></th><th data-i="thRole"></th><th data-i="thBranch"></th><th data-i="thStatus"></th><th data-i="thPermission"></th><th data-i="thAction"></th>
             </tr></thead><tbody id="staffBody"></tbody></table></div>
+          </div>
+          <div class="card"><h3 data-i="staffCreateTitle"></h3><p data-i="staffCreateNote"></p>
+            <form id="addStaffForm"><div class="form-grid">
+              <div class="field"><label data-i="staffName"></label><input id="nsName" aria-label="Staff name" required></div>
+              <div class="field"><label data-i="mobile"></label><input id="nsMobile" aria-label="Staff mobile" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label data-i="fRole"></label>
+                <select id="nsRole"><option value="manager" data-i="roleManager"></option><option value="accountant" data-i="roleAccountant"></option><option value="field" data-i="roleField"></option></select></div>
+              <div class="field"><label data-i="thBranch"></label><select id="nsBranch"></select></div>
+            </div><button class="btn" type="submit" data-i="createStaffBtn"></button></form>
           </div>
         </section>
       </div>
@@ -730,6 +791,18 @@ tfoot td{font-weight:700;background:var(--surface2)!important;border-top:2px sol
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn small" id="receiptDownload" data-i="receiptDownload"></button>
       <button class="btn ghost small" id="modalClose" data-i="close"></button>
+    </div>
+  </div>
+</div>
+<div id="slipBg" class="modal-bg hidden">
+  <div class="modal wide">
+    <h3 style="margin:0" id="slipTitle"></h3>
+    <div class="receipt" id="slipBody"></div>
+    <div class="sms-box hidden" id="slipSms"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn small" id="slipPrint" data-i="printSlip"></button>
+      <button class="btn small" id="slipPdf" data-i="slipPdf"></button>
+      <button class="btn ghost small" id="slipClose" data-i="close"></button>
     </div>
   </div>
 </div>
@@ -787,7 +860,8 @@ loginTitle:"লগইন করুন",loginText:"সদস্যরা মো�
 memberTab:"সদস্য লগইন",adminTab:"অ্যাডমিন লগইন",
 sampleMember:"ডেমো সদস্য অ্যাকাউন্ট (পরীক্ষার জন্য):",sampleAdmin:"ডেমো অ্যাডমিন অ্যাকাউন্ট (পরীক্ষার জন্য):",
 mobile:"মোবাইল নম্বর",password:"পাসওয়ার্ড",username:"ইউজারনেম",loginBtn:"লগইন করুন",backHome:"হোম পেজে ফিরুন",
-loginError:"মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়। ডেমো তথ্য দিয়ে আবার চেষ্টা করুন।",
+loginError:"মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়। আবার দেখে লিখুন।",
+adminLoginError:"ইউজারনেম বা পাসওয়ার্ড সঠিক নয়। আবার দেখে লিখুন।",
 logout:"লগআউট",memberId:"সদস্য নম্বর",
 totalLoan:"মোট ঋণ (চার্জসহ)",paidSoFar:"পরিশোধিত",dueNow:"বকেয়া",savings:"সঞ্চয় ব্যালেন্স",
 savingsNote:"সাপ্তাহিক সঞ্চয় জমা হচ্ছে",loanProgress:"ঋণ পরিশোধের অগ্রগতি",
@@ -898,7 +972,51 @@ toastCash:"নগদ আদায় এন্ট্রি হয়েছে, �
 toastNews:"খবর প্রকাশিত হয়েছে — হোম পেজে দেখা যাবে।",toastGallery:"গ্যালারিতে ছবি যোগ হয়েছে।",
 toastWelcomeMember:"স্বাগতম! আপনার ঋণের হিসাব দেখুন।",toastWelcomeAdmin:"অ্যাডমিন প্যানেলে স্বাগতম।",
 toastNoLoan:"এই সদস্যের কোনো চলতি ঋণ নেই। আগে ঋণ বিতরণ করুন।",
-toastPerm:"ক্ষমতা হালনাগাদ হয়েছে।",alreadyPending:"এই TrxID দিয়ে আগেই পেমেন্ট জমা হয়েছে।"},
+toastPerm:"ক্ষমতা হালনাগাদ হয়েছে।",alreadyPending:"এই TrxID দিয়ে আগেই পেমেন্ট জমা হয়েছে।",
+loginHelpMember:"লগইন আইডি ও পিন কেন্দ্র থেকে সদস্য হওয়ার সময় স্লিপে ও SMS-এ দেওয়া হয়। সদস্য নিজে অ্যাকাউন্ট খুলতে পারবেন না — কর্মী এন্ট্রি দিলেই আইডি তৈরি হয়। ভুলে গেলে ‘পাসওয়ার্ড ভুলে গেছি’ ব্যবহার করুন অথবা শাখায় যোগাযোগ করুন।",
+loginHelpAdmin:"কর্মীদের অ্যাকাউন্ট সুপার অ্যাডমিন তৈরি করে দেন — ইউজারনেম ও অস্থায়ী পাসওয়ার্ড স্লিপে দেওয়া হয়। প্রথম লগইনে নিজের পাসওয়ার্ড বসাতে হয়।",
+forgotPass:"পাসওয়ার্ড ভুলে গেছি",forgotTitle:"পাসওয়ার্ড নতুন করে বসান",
+forgotText:"আপনার মোবাইল নম্বর দিন। ওই নম্বরে SMS-এ ৬ সংখ্যার OTP কোড পাঠানো হবে।",
+sendOtp:"OTP পাঠান",otpCode:"OTP কোড",otpDemoNote:"ডেমো: আসল সিস্টেমে এই কোড SMS-এ যাবে। পরীক্ষার জন্য এখানে দেখানো হচ্ছে —",
+newPassword:"নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",confirmPassword:"নতুন পাসওয়ার্ড আবার লিখুন",
+resetPasswordBtn:"পাসওয়ার্ড বদলান",backToLogin:"লগইনে ফিরুন",
+otpError:"OTP কোড সঠিক নয়। আবার দেখে লিখুন।",
+passTooShort:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+passMismatch:"দুইবার লেখা পাসওয়ার্ড মেলেনি।",
+passSameTemp:"অস্থায়ী পিন/পাসওয়ার্ডটাই আবার দেওয়া যাবে না — নতুন পাসওয়ার্ড বসান।",
+memberNotFound:"এই মোবাইল নম্বরে কোনো সদস্য অ্যাকাউন্ট পাওয়া যায়নি। নম্বরটি দেখে আবার লিখুন অথবা শাখায় যোগাযোগ করুন।",
+toastPassReset:"পাসওয়ার্ড বদলে গেছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।",
+changePassTitle:"প্রথমে নিজের পাসওয়ার্ড বসান",
+changePassTextMember:"আপনি অস্থায়ী পিন দিয়ে লগইন করেছেন। নিরাপত্তার জন্য এখন নিজের পাসওয়ার্ড বসান — এরপর থেকে এই পাসওয়ার্ড দিয়েই লগইন হবে, অস্থায়ী পিন আর কাজ করবে না।",
+changePassTextStaff:"আপনি অস্থায়ী পাসওয়ার্ড দিয়ে লগইন করেছেন। নিরাপত্তার জন্য এখন নিজের পাসওয়ার্ড বসান — এরপর থেকে এই পাসওয়ার্ড দিয়েই লগইন হবে, অস্থায়ী পাসওয়ার্ড আর কাজ করবে না।",
+setPasswordBtn:"পাসওয়ার্ড বসিয়ে এগিয়ে যান",toastPassChanged:"পাসওয়ার্ড বসানো হয়েছে। স্বাগতম!",
+loginId:"লগইন আইডি (মোবাইল)",tempPin:"অস্থায়ী পিন",tempPassword:"অস্থায়ী পাসওয়ার্ড",
+slipTitleMember:"লগইন তথ্য স্লিপ",slipTitleStaff:"কর্মী লগইন তথ্য স্লিপ",
+slipNoteMember:"প্রথমবার লগইন করে নিজের পাসওয়ার্ড বসাতে হবে। পিনটি কারও সঙ্গে ভাগ করবেন না।",
+slipNoteStaff:"প্রথম লগইনে পাসওয়ার্ড বদলাতে হবে। এই স্লিপটি শুধু ওই কর্মীকেই দেবেন।",
+printSlip:"স্লিপ প্রিন্ট করুন",slipPdf:"স্লিপ ডাউনলোড (PDF)",
+smsPreviewTitle:"সদস্যের মোবাইলে যে SMS যাবে (ডেমো প্রিভিউ):",
+pinReset:"PIN রিসেট",
+pinResetNote:"সদস্যের লগইন আইডি তাঁর মোবাইল নম্বর। অ্যাডমিন কারও বর্তমান পাসওয়ার্ড দেখতে পারেন না — সদস্য পাসওয়ার্ড ভুলে গেলে ‘PIN রিসেট’ চাপলেই নতুন অস্থায়ী পিনের স্লিপ আসবে, আর পরের লগইনে সদস্যকে নিজের পাসওয়ার্ড বসাতে হবে।",
+addMemberNote:"সদস্য নিজে অ্যাকাউন্ট খুলতে পারবেন না। এখানে এন্ট্রি দিলেই সিস্টেম সদস্য নম্বর, লগইন আইডি (মোবাইল নম্বর) ও একবারের অস্থায়ী পিন তৈরি করে স্লিপ দেখাবে — স্লিপটি সদস্যকে দেবেন, একই তথ্য তাঁর মোবাইলে SMS-এও যাবে।",
+mobileExists:"এই মোবাইল নম্বরে আগেই একজন সদস্য আছেন। লগইন আইডি হিসেবে এক নম্বর একবারই ব্যবহার করা যাবে।",
+mobileInvalid:"সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01 দিয়ে শুরু)।",
+staffCreateTitle:"নতুন কর্মী অ্যাকাউন্ট তৈরি",
+staffCreateNote:"অ্যাকাউন্ট তৈরি করলেই সিস্টেম ইউজারনেম ও একবারের অস্থায়ী পাসওয়ার্ড তৈরি করে স্লিপ দেখাবে। স্লিপটি ওই কর্মীকে দেবেন; প্রথম লগইনে তাঁকে নিজের পাসওয়ার্ড বসাতে হবে।",
+staffName:"কর্মীর নাম",fRole:"পদবি",roleManager:"শাখা ব্যবস্থাপক",roleAccountant:"হিসাব রক্ষক",
+roleField:"মাঠ কর্মী",roleSuper:"সুপার অ্যাডমিন",createStaffBtn:"কর্মী অ্যাকাউন্ট তৈরি করুন",
+superAdminNote:"প্রথম সুপার অ্যাডমিন অ্যাকাউন্টটি সিস্টেম চালু/হস্তান্তরের সময় তৈরি করে দেওয়া হয় (ডেমোতে admin)। আসল সিস্টেমে প্রথম লগইনেই সুপার অ্যাডমিনকে পাসওয়ার্ড বদলাতে হবে। এরপর সুপার অ্যাডমিনই এখান থেকে বাকি কর্মীদের অ্যাকাউন্ট তৈরি করে দেবেন।",
+staffNote:"প্রতিটি কর্মীর আলাদা অ্যাকাউন্ট। অ্যাডমিন কারও বর্তমান পাসওয়ার্ড দেখতে পারেন না — ভুলে গেলে ‘পাসওয়ার্ড রিসেট’ করে নতুন অস্থায়ী পাসওয়ার্ডের স্লিপ দিতে হবে। কর্মী চলে গেলে অ্যাকাউন্ট নিষ্ক্রিয় করে দিলে তিনি আর লগইন করতে পারবেন না।",
+thUsername:"ইউজারনেম",statusActive:"সক্রিয়",statusInactive:"নিষ্ক্রিয়",
+resetPass:"পাসওয়ার্ড রিসেট",deactivate:"নিষ্ক্রিয় করুন",activate:"সক্রিয় করুন",
+staffDeactivated:"এই অ্যাকাউন্টটি নিষ্ক্রিয় করা হয়েছে। লগইন করা যাবে না — সুপার অ্যাডমিনের সঙ্গে যোগাযোগ করুন।",
+toastStaffAdded:"কর্মী অ্যাকাউন্ট তৈরি হয়েছে — স্লিপটি ওই কর্মীকে দিন।",
+toastStaffReset:"নতুন অস্থায়ী পাসওয়ার্ড তৈরি হয়েছে — স্লিপটি ওই কর্মীকে দিন।",
+toastDeactivated:"অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে — তিনি আর লগইন করতে পারবেন না।",
+toastActivated:"অ্যাকাউন্ট আবার সক্রিয় করা হয়েছে।",
+toastPinReset:"নতুন অস্থায়ী পিন তৈরি হয়েছে — স্লিপটি সদস্যকে দিন।",
+cannotDeactivateSelf:"নিজের অ্যাকাউন্ট নিজে নিষ্ক্রিয় করা যাবে না।",
+loggedInAs:"লগইন করেছেন",headOfficeWord:"প্রধান কার্যালয়"},
 en:{demoBar:"Demo website — all data is sample data",
 helpline:"Helpline",helplineCall:"Call us for any information",
 officeHours:"Office: Sat–Thu, 9am – 5pm",
@@ -940,7 +1058,8 @@ loginTitle:"Log in",loginText:"Members log in with their mobile number; staff us
 memberTab:"Member login",adminTab:"Admin login",
 sampleMember:"Demo member account (for testing):",sampleAdmin:"Demo admin account (for testing):",
 mobile:"Mobile number",password:"Password",username:"Username",loginBtn:"Log in",backHome:"Back to home page",
-loginError:"Mobile number or password is incorrect. Try the demo credentials.",
+loginError:"Mobile number or password is incorrect. Check and try again.",
+adminLoginError:"Username or password is incorrect. Check and try again.",
 logout:"Log out",memberId:"Member ID",
 totalLoan:"Total loan (with charge)",paidSoFar:"Paid so far",dueNow:"Outstanding",savings:"Savings balance",
 savingsNote:"Weekly savings being deposited",loanProgress:"Loan repayment progress",
@@ -1051,11 +1170,56 @@ toastCash:"Cash collection recorded, account updated.",
 toastNews:"News published — visible on the home page.",toastGallery:"Photo added to gallery.",
 toastWelcomeMember:"Welcome! Here is your loan account.",toastWelcomeAdmin:"Welcome to the admin panel.",
 toastNoLoan:"This member has no active loan. Disburse a loan first.",
-toastPerm:"Permission updated.",alreadyPending:"A payment with this TrxID was already submitted."}};
+toastPerm:"Permission updated.",alreadyPending:"A payment with this TrxID was already submitted.",
+loginHelpMember:"Your login ID and PIN are given on a slip and by SMS when you become a member at the centre. Members cannot register themselves — the account is created when staff enter the member. If you forget your password, use ‘Forgot password’ or contact your branch.",
+loginHelpAdmin:"Staff accounts are created by the Super Admin — the username and temporary password are handed over on a slip. You must set your own password at first login.",
+forgotPass:"Forgot password",forgotTitle:"Set a new password",
+forgotText:"Enter your mobile number. A 6-digit OTP code will be sent to that number by SMS.",
+sendOtp:"Send OTP",otpCode:"OTP code",otpDemoNote:"Demo: in the real system this code arrives by SMS. Shown here for testing —",
+newPassword:"New password (at least 6 characters)",confirmPassword:"Type the new password again",
+resetPasswordBtn:"Change password",backToLogin:"Back to login",
+otpError:"The OTP code is incorrect. Check and try again.",
+passTooShort:"Password must be at least 6 characters.",
+passMismatch:"The two passwords do not match.",
+passSameTemp:"You cannot reuse the temporary PIN/password — set a new password.",
+memberNotFound:"No member account was found for this mobile number. Check the number or contact your branch.",
+toastPassReset:"Password changed. Log in with your new password.",
+changePassTitle:"First, set your own password",
+changePassTextMember:"You logged in with a temporary PIN. For safety, set your own password now — from then on you will log in with this password and the temporary PIN will no longer work.",
+changePassTextStaff:"You logged in with a temporary password. For safety, set your own password now — from then on you will log in with this password and the temporary password will no longer work.",
+setPasswordBtn:"Set password and continue",toastPassChanged:"Password set. Welcome!",
+loginId:"Login ID (mobile)",tempPin:"Temporary PIN",tempPassword:"Temporary password",
+slipTitleMember:"Login details slip",slipTitleStaff:"Staff login details slip",
+slipNoteMember:"You must set your own password at first login. Do not share this PIN with anyone.",
+slipNoteStaff:"Password must be changed at first login. Give this slip only to that staff member.",
+printSlip:"Print slip",slipPdf:"Download slip (PDF)",
+smsPreviewTitle:"SMS that will go to the member's mobile (demo preview):",
+pinReset:"Reset PIN",
+pinResetNote:"A member's login ID is their mobile number. The admin can never see anyone's current password — if a member forgets it, press ‘Reset PIN’ to get a slip with a new temporary PIN, and the member must set their own password at next login.",
+addMemberNote:"Members cannot register themselves. Saving here makes the system generate a Member ID, login ID (the mobile number) and a one-time temporary PIN, shown on a slip — hand the slip to the member; the same details also go to their mobile by SMS.",
+mobileExists:"A member already exists with this mobile number. One number can be a login ID only once.",
+mobileInvalid:"Enter a valid 11-digit mobile number (starting with 01).",
+staffCreateTitle:"Create a new staff account",
+staffCreateNote:"Creating the account makes the system generate a username and a one-time temporary password, shown on a slip. Hand the slip to that staff member; they must set their own password at first login.",
+staffName:"Staff name",fRole:"Role",roleManager:"Branch manager",roleAccountant:"Accountant",
+roleField:"Field officer",roleSuper:"Super Admin",createStaffBtn:"Create staff account",
+superAdminNote:"The first Super Admin account is created at system setup/handover (admin in this demo). In the real system the Super Admin must change the password at first login. The Super Admin then creates accounts for all other staff from here.",
+staffNote:"Every staff member has a separate account. The admin can never see anyone's current password — if forgotten, use ‘Reset password’ to issue a slip with a new temporary password. Deactivating a departed staff member's account blocks their login.",
+thUsername:"Username",statusActive:"Active",statusInactive:"Inactive",
+resetPass:"Reset password",deactivate:"Deactivate",activate:"Activate",
+staffDeactivated:"This account has been deactivated. Login is blocked — contact the Super Admin.",
+toastStaffAdded:"Staff account created — hand the slip to that staff member.",
+toastStaffReset:"New temporary password created — hand the slip to that staff member.",
+toastDeactivated:"Account deactivated — they can no longer log in.",
+toastActivated:"Account activated again.",
+toastPinReset:"New temporary PIN created — hand the slip to the member.",
+cannotDeactivateSelf:"You cannot deactivate your own account.",
+loggedInAs:"Logged in as",headOfficeWord:"Head office"}};
 </script>
 
 <script>
-var lang="bn", currentMember=null, payMethod="bKash", receiptPay=null;
+var lang="bn", currentMember=null, currentStaff=null, payMethod="bKash", receiptPay=null;
+var pendingChange=null, slipData=null, otpState=null;
 function t(k){return T[lang][k]||k;}
 function L(o){return o[lang]||o.bn;}
 var BN_DIG="০১২৩৪৫৬৭৮৯";
@@ -1126,6 +1290,12 @@ var members=[
   addr:{bn:"গ্রাম: ধামঘর, মুরাদনগর",en:"Dhamghar village, Muradnagar"},
   guarantor:{bn:"মো. নুরুল হক",en:"Md. Nurul Haque"},branch:"muradnagar",savings:12400}];
 function memberById(id){for(var i=0;i<members.length;i++)if(members[i].id===id)return members[i];return null;}
+/* Member login: ID = mobile number. Sample members already set their own
+   password (demo: 1234); new members get a temporary PIN + forced change. */
+var memberSeq=106;
+members.forEach(function(m,i){
+  m.code="PBF-"+new Date().getFullYear()+"-"+("0000"+(101+i)).slice(-5);
+  m.password="1234";m.mustChange=false;});
 
 var loans=[], payments=[], paySeq=1000;
 function makeLoan(memberId,typeId,principal,charge,weeks,paidCount,nextDueOffsetDays){
@@ -1235,6 +1405,18 @@ var staffList=[
  {name:{bn:"শারমিন আক্তার",en:"Sharmin Akter"},role:{bn:"শাখা ব্যবস্থাপক",en:"Branch manager"},branch:"daudkandi",perm:"full"},
  {name:{bn:"তানিয়া আক্তার",en:"Tania Akter"},role:{bn:"মাঠ কর্মী",en:"Field officer"},branch:"cumilla",perm:"entry"},
  {name:{bn:"মো. আরিফুল ইসলাম",en:"Md. Ariful Islam"},role:{bn:"হিসাব রক্ষক",en:"Accountant"},branch:"muradnagar",perm:"view"}];
+/* Staff login: username + password. The first Super Admin account is created
+   at setup/handover (demo admin/admin123; in the real system the password
+   must be changed at first login). Sample staff already set their password
+   (demo: staff123); staff created in the panel get a temporary password. */
+var superAdmin={name:{bn:"সুপার অ্যাডমিন",en:"Super Admin"},username:"admin",
+  password:"admin123",roleKey:"super",branch:"",perm:"full",active:true,mustChange:false};
+var staffSeq=4;
+[["habibur","manager"],["sharmin","manager"],["tania","field"],["ariful","accountant"]]
+.forEach(function(u,i){staffList[i].username=u[0];staffList[i].roleKey=u[1];
+  staffList[i].password="staff123";staffList[i].active=true;staffList[i].mustChange=false;});
+function roleLabel(key){return t({manager:"roleManager",accountant:"roleAccountant",
+  field:"roleField",super:"roleSuper"}[key]||"roleField");}
 </script>
 
 <script>
@@ -1345,8 +1527,17 @@ function renderMember(){
   var m=currentMember, loan=loanOf(m.id);
   $("memberAvatar").textContent=L(m.name).charAt(0);
   $("memberName").textContent=L(m.name);
-  $("memberMeta").textContent=t("memberId")+": PBF-"+num(1000+m.id)+" · "+branchName(m.branch)+" · "+num(m.mobile);
-  if(!loan)return;
+  $("memberMeta").textContent=t("memberId")+": "+num(m.code||"")+" · "+branchName(m.branch)+" · "+num(m.mobile);
+  if(!loan){
+    $("kTotal").textContent=money(0);$("kLoanType").textContent=t("noLoan");
+    $("kPaid").textContent=money(0);$("kPaidCount").textContent="—";
+    $("kDue").textContent=money(0);$("kNext").textContent=t("noLoan");
+    $("kSavings").textContent=money(m.savings);
+    $("progressBar").style.width="0%";$("progressText").textContent="—";
+    $("payAmount").value="";
+    $("scheduleBody").innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">'+t("noLoan")+"</td></tr>";
+    $("historyBody").innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted)">—</td></tr>';
+    return;}
   var paid=loanPaid(loan), due=loanDue(loan), nx=nextInst(loan);
   $("kTotal").textContent=money(loan.total);
   $("kLoanType").textContent=loanTypeName(loan.type)+" · "+money(loan.principal)+" + "+num(loan.charge)+"%";
@@ -1387,8 +1578,12 @@ function todayCollection(){
     .reduce(function(s,p){return s+p.amount;},0);
 }
 function fillSelects(){
-  $("nmBranch").innerHTML=branches.map(function(b){
+  var branchOpts=branches.map(function(b){
     return '<option value="'+b.id+'">'+esc(L(b.name))+"</option>";}).join("");
+  var keepNm=$("nmBranch").value,keepNs=$("nsBranch").value;
+  $("nmBranch").innerHTML=branchOpts;$("nsBranch").innerHTML=branchOpts;
+  if(keepNm)$("nmBranch").value=keepNm;
+  if(keepNs)$("nsBranch").value=keepNs;
   var memOpts=members.map(function(m){
     return '<option value="'+m.id+'">'+esc(L(m.name))+" ("+num(m.mobile)+")</option>";}).join("");
   $("nlMember").innerHTML=memOpts; $("cashMember").innerHTML=memOpts;
@@ -1402,6 +1597,17 @@ function nlWeeklyUpdate(){
 }
 
 function renderAdmin(){
+  if(currentStaff){
+    $("adminHeadTitle").textContent=t("adminTitle");
+    $("adminHeadSub").textContent=t("loggedInAs")+": "+L(currentStaff.name)+" ("+
+      currentStaff.username+") · "+roleLabel(currentStaff.roleKey)+" · "+
+      (currentStaff.branch?branchName(currentStaff.branch):t("headOfficeWord"));
+    $("adminAvatar").textContent=L(currentStaff.name).charAt(0);
+  }else{
+    $("adminHeadTitle").textContent=t("adminTitle");
+    $("adminHeadSub").textContent=t("adminSub");
+    $("adminAvatar").textContent=lang==="bn"?"অ্যা":"A";
+  }
   var totalDue=loans.reduce(function(s,l){return s+loanDue(l);},0);
   $("aToday").textContent=money(todayCollection());
   $("aDue").textContent=money(totalDue);
@@ -1425,11 +1631,15 @@ function renderAdmin(){
     return !q||m.name.bn.indexOf(q)>-1||m.name.en.toLowerCase().indexOf(q)>-1||m.mobile.indexOf(q)>-1;
   }).map(function(m){
     var loan=loanOf(m.id);
-    return "<tr><td data-l='"+t("thMember")+"'><b>"+esc(L(m.name))+"</b><br><small>"+esc(L(m.addr))+
-      "</small></td><td data-l='"+t("mobile")+"'>"+num(m.mobile)+"</td><td data-l='"+t("thBranch")+"'>"+
+    return "<tr><td data-l='"+t("thMember")+"'><b>"+esc(L(m.name))+"</b><br><small>"+
+      esc(m.code||"")+" · "+esc(L(m.addr))+
+      "</small></td><td data-l='"+t("loginId")+"'>"+num(m.mobile)+
+      (m.mustChange?"<br>"+badge("pending"):"")+"</td><td data-l='"+t("thBranch")+"'>"+
       branchName(m.branch)+"</td><td data-l='"+t("thLoan")+"'>"+
       (loan?loanTypeName(loan.type)+"<br><small>"+money(loan.principal)+"</small>":t("noLoan"))+
-      "</td><td data-l='"+t("dueNow")+"'><b>"+(loan?money(loanDue(loan)):"—")+"</b></td></tr>";
+      "</td><td data-l='"+t("dueNow")+"'><b>"+(loan?money(loanDue(loan)):"—")+"</b></td>"+
+      "<td class='no-l'><button class='btn ghost small' data-pin-reset='"+m.id+"'>"+
+      t("pinReset")+"</button></td></tr>";
   }).join("");
 
   $("loansBody").innerHTML=loans.map(function(l){
@@ -1493,10 +1703,21 @@ function renderAdmin(){
     return [["full","permFull"],["entry","permEntry"],["view","permView"]].map(function(o){
       return '<option value="'+o[0]+'"'+(sel===o[0]?" selected":"")+">"+t(o[1])+"</option>";}).join("");};
   $("staffBody").innerHTML=staffList.map(function(s,i){
-    return "<tr><td data-l='"+t("thStaff")+"'><b>"+esc(L(s.name))+"</b></td><td data-l='"+t("thRole")+"'>"+
-      esc(L(s.role))+"</td><td data-l='"+t("thBranch")+"'>"+branchName(s.branch)+
-      "</td><td data-l='"+t("thPermission")+"'><select data-staff='"+i+"' style='width:auto;min-height:40px'>"+
-      permOpts(s.perm)+"</select></td></tr>";
+    return "<tr><td data-l='"+t("thStaff")+"'><b>"+esc(L(s.name))+"</b></td>"+
+      "<td data-l='"+t("thUsername")+"'><code>"+esc(s.username||"")+"</code>"+
+      (s.mustChange?"<br>"+badge("pending"):"")+"</td>"+
+      "<td data-l='"+t("thRole")+"'>"+esc(roleLabel(s.roleKey))+"</td>"+
+      "<td data-l='"+t("thBranch")+"'>"+branchName(s.branch)+"</td>"+
+      "<td data-l='"+t("thStatus")+"'>"+(s.active?
+        '<span class="badge paid">'+t("statusActive")+"</span>":
+        '<span class="badge rejected">'+t("statusInactive")+"</span>")+"</td>"+
+      "<td data-l='"+t("thPermission")+"'><select data-staff='"+i+"' style='width:auto;min-height:40px'>"+
+      permOpts(s.perm)+"</select></td>"+
+      "<td class='no-l'><div style='display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end'>"+
+      "<button class='btn ghost small' data-staff-reset='"+i+"'>"+t("resetPass")+"</button>"+
+      (s.active?"<button class='btn danger small' data-staff-toggle='"+i+"'>"+t("deactivate")+"</button>":
+        "<button class='btn small' data-staff-toggle='"+i+"'>"+t("activate")+"</button>")+
+      "</div></td></tr>";
   }).join("");
   renderAccounts();
   fillSelects();
@@ -2746,7 +2967,7 @@ function drawReceiptCanvas(p){
     x.fillText(value,cx+lw,cy);}
   meta(lx,y,t("memberWord"),m?L(m.name):"");
   meta(rx,y,t("receiptNo"),"PBF-"+num(p.id));
-  meta(lx,y+lh,t("memberId"),"PBF-"+num(1000+(m?m.id:0)));
+  meta(lx,y+lh,t("memberId"),m&&m.code?num(m.code):"—");
   meta(rx,y+lh,t("thDate"),fmtDate(p.date));
   meta(lx,y+lh*2,t("thCentre"),
     (m?branchName(m.branch):"")+" · "+t("centreWord")+"-"+num(m?m.id:""));
@@ -2858,7 +3079,7 @@ function applyLang(){
   renderPublic();renderMember();renderAdmin();
 }
 function showView(name){
-  ["publicView","loginView","memberView","adminView"].forEach(function(id){
+  ["publicView","loginView","memberView","adminView","changePassView"].forEach(function(id){
     $(id).classList.toggle("hidden",id!==name);});
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -2870,33 +3091,118 @@ document.querySelectorAll("[data-go]").forEach(function(el){
   el.addEventListener("click",function(e){e.preventDefault();goSection(el.getAttribute("data-go"));});});
 $("logoBtn").addEventListener("click",function(){goSection("home");});
 $("langBtn").addEventListener("click",function(){lang=lang==="bn"?"en":"bn";applyLang();});
-function openLogin(){showView("loginView");$("loginErr").classList.add("hidden");}
+function openLogin(){showView("loginView");$("loginErr").classList.add("hidden");
+  $("forgotPanel").classList.add("hidden");
+  if($("tabAdmin").classList.contains("on")){$("adminLoginForm").classList.remove("hidden");}
+  else{$("memberLoginForm").classList.remove("hidden");}}
 $("loginBtn").addEventListener("click",openLogin);
 $("heroLogin").addEventListener("click",openLogin);
 $("footerLogin").addEventListener("click",function(e){e.preventDefault();openLogin();});
 $("backHome").addEventListener("click",function(){showView("publicView");});
 $("tabMember").addEventListener("click",function(){
   $("tabMember").classList.add("on");$("tabAdmin").classList.remove("on");
+  $("forgotPanel").classList.add("hidden");
   $("memberLoginForm").classList.remove("hidden");$("adminLoginForm").classList.add("hidden");});
 $("tabAdmin").addEventListener("click",function(){
   $("tabAdmin").classList.add("on");$("tabMember").classList.remove("on");
+  $("forgotPanel").classList.add("hidden");
   $("adminLoginForm").classList.remove("hidden");$("memberLoginForm").classList.add("hidden");});
+
+function genPin(){var n=Math.floor(100000+Math.random()*900000);return String(n);}
+function genTempPass(){return "Pbf@"+genPin();}
+function validateNewPass(nw,cf,current){
+  if(!nw||nw.length<6)return "passTooShort";
+  if(nw!==cf)return "passMismatch";
+  if(current&&nw===current)return "passSameTemp";
+  return null;}
+function loginFail(key){$("loginErr").textContent=t(key);$("loginErr").classList.remove("hidden");}
+function enterMember(m){currentMember=m;renderMember();showView("memberView");toast(t("toastWelcomeMember"));}
+function enterAdmin(st){currentStaff=st;renderAdmin();showView("adminView");toast(t("toastWelcomeAdmin"));}
+function startChange(type,ref){
+  pendingChange={type:type,ref:ref};
+  $("changePassWho").textContent=(type==="member"?
+    L(ref.name)+" · "+t("loginId")+": "+ref.mobile:
+    L(ref.name)+" · "+t("thUsername")+": "+ref.username+" · "+roleLabel(ref.roleKey));
+  $("changePassText").textContent=t(type==="member"?"changePassTextMember":"changePassTextStaff");
+  $("cpNew").value="";$("cpConfirm").value="";
+  $("changeErr").classList.add("hidden");
+  showView("changePassView");}
+$("changePassForm").addEventListener("submit",function(e){
+  e.preventDefault();if(!pendingChange)return;
+  var err=validateNewPass($("cpNew").value,$("cpConfirm").value,pendingChange.ref.password);
+  if(err){$("changeErr").textContent=t(err);$("changeErr").classList.remove("hidden");return;}
+  pendingChange.ref.password=$("cpNew").value;
+  pendingChange.ref.mustChange=false;
+  var pc=pendingChange;pendingChange=null;
+  toast(t("toastPassChanged"));
+  if(pc.type==="member")enterMember(pc.ref);else enterAdmin(pc.ref);
+});
+$("changeCancel").addEventListener("click",function(){
+  pendingChange=null;currentMember=null;currentStaff=null;openLogin();});
 
 $("memberLoginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var mob=$("mMobile").value.trim(),pass=$("mPass").value.trim();
+  var mob=$("mMobile").value.trim(),pass=$("mPass").value;
   var m=members.filter(function(x){return x.mobile===mob;})[0];
-  if(m&&pass==="1234"){currentMember=m;renderMember();showView("memberView");toast(t("toastWelcomeMember"));}
-  else{$("loginErr").textContent=t("loginError");$("loginErr").classList.remove("hidden");}
+  if(m&&pass===m.password){
+    $("loginErr").classList.add("hidden");
+    if(m.mustChange)startChange("member",m);else enterMember(m);}
+  else loginFail("loginError");
 });
 $("adminLoginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if($("aUser").value.trim()==="admin"&&$("aPass").value.trim()==="admin123"){
-    renderAdmin();showView("adminView");toast(t("toastWelcomeAdmin"));}
-  else{$("loginErr").textContent=t("loginError");$("loginErr").classList.remove("hidden");}
+  var user=$("aUser").value.trim().toLowerCase(),pass=$("aPass").value;
+  var cand=(user===superAdmin.username)?superAdmin:
+    staffList.filter(function(x){return x.username.toLowerCase()===user;})[0];
+  if(cand&&!cand.active){loginFail("staffDeactivated");return;}
+  if(cand&&pass===cand.password){
+    $("loginErr").classList.add("hidden");
+    if(cand.mustChange)startChange("staff",cand);else enterAdmin(cand);}
+  else loginFail("adminLoginError");
 });
 $("memberLogout").addEventListener("click",function(){currentMember=null;showView("publicView");});
-$("adminLogout").addEventListener("click",function(){showView("publicView");});
+$("adminLogout").addEventListener("click",function(){currentStaff=null;showView("publicView");});
+
+/* Forgot password: mobile -> OTP (SMS in real system) -> new password */
+$("forgotLink").addEventListener("click",function(){
+  $("memberLoginForm").classList.add("hidden");
+  $("adminLoginForm").classList.add("hidden");
+  $("loginErr").classList.add("hidden");
+  $("forgotErr").classList.add("hidden");
+  $("otpForm").classList.add("hidden");otpState=null;
+  $("fpMobile").value=$("mMobile").value.trim();
+  $("forgotPanel").classList.remove("hidden");});
+$("forgotBack").addEventListener("click",function(){
+  $("forgotPanel").classList.add("hidden");otpState=null;
+  $("tabMember").classList.add("on");$("tabAdmin").classList.remove("on");
+  $("memberLoginForm").classList.remove("hidden");});
+$("forgotForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var mob=$("fpMobile").value.trim();
+  var m=members.filter(function(x){return x.mobile===mob;})[0];
+  if(!m){$("forgotErr").textContent=t("memberNotFound");
+    $("forgotErr").classList.remove("hidden");$("otpForm").classList.add("hidden");return;}
+  $("forgotErr").classList.add("hidden");
+  otpState={member:m,code:genPin()};
+  $("otpShown").textContent=otpState.code;
+  $("fpOtp").value="";$("fpNew").value="";$("fpConfirm").value="";
+  $("otpForm").classList.remove("hidden");});
+$("otpForm").addEventListener("submit",function(e){
+  e.preventDefault();if(!otpState)return;
+  if($("fpOtp").value.trim()!==otpState.code){
+    $("forgotErr").textContent=t("otpError");
+    $("forgotErr").classList.remove("hidden");return;}
+  var err=validateNewPass($("fpNew").value,$("fpConfirm").value,null);
+  if(err){$("forgotErr").textContent=t(err);
+    $("forgotErr").classList.remove("hidden");return;}
+  otpState.member.password=$("fpNew").value;
+  otpState.member.mustChange=false;
+  var mob=otpState.member.mobile;otpState=null;
+  $("forgotPanel").classList.add("hidden");
+  $("tabMember").classList.add("on");$("tabAdmin").classList.remove("on");
+  $("memberLoginForm").classList.remove("hidden");
+  $("mMobile").value=mob;$("mPass").value="";
+  toast(t("toastPassReset"));});
 
 $("calcAmount").addEventListener("input",function(){$("calcRange").value=$("calcAmount").value;calcUpdate();});
 $("calcRange").addEventListener("input",function(){$("calcAmount").value=$("calcRange").value;calcUpdate();});
@@ -2924,6 +3230,21 @@ $("payForm").addEventListener("submit",function(e){
 });
 
 document.addEventListener("click",function(e){
+  var pr=e.target.closest("[data-pin-reset]");
+  if(pr){var mm=memberById(Number(pr.getAttribute("data-pin-reset")));
+    if(mm){var pin=genPin();mm.password=pin;mm.mustChange=true;
+      renderAdmin();showSlip(memberSlip(mm,pin));toast(t("toastPinReset"));}return;}
+  var sr=e.target.closest("[data-staff-reset]");
+  if(sr){var st=staffList[Number(sr.getAttribute("data-staff-reset"))];
+    if(st){var temp=genTempPass();st.password=temp;st.mustChange=true;
+      renderAdmin();showSlip(staffSlip(st,temp));toast(t("toastStaffReset"));}return;}
+  var tg=e.target.closest("[data-staff-toggle]");
+  if(tg){var st2=staffList[Number(tg.getAttribute("data-staff-toggle"))];
+    if(st2){
+      if(st2.active&&currentStaff&&st2.username===currentStaff.username){
+        toast(t("cannotDeactivateSelf"));return;}
+      st2.active=!st2.active;renderAdmin();
+      toast(t(st2.active?"toastActivated":"toastDeactivated"));}return;}
   var rb=e.target.closest("[data-receipt]");
   if(rb){var p=payments.filter(function(x){return x.id===Number(rb.getAttribute("data-receipt"));})[0];
     if(p)showReceipt(p);return;}
@@ -2978,6 +3299,112 @@ $("receiptDownload").addEventListener("click",function(){
   downloadReceiptPdf(receiptPay);
 });
 
+/* ---- Login slip: shown once when credentials are issued/reset ---- */
+function memberSlip(m,pin){
+  var sms=lang==="bn"?
+    "পল্লী বিকাশ ফাউন্ডেশন: "+L(m.name)+", আপনার সদস্য নম্বর "+m.code+
+    "। লগইন আইডি (মোবাইল): "+m.mobile+", অস্থায়ী পিন: "+pin+
+    "। প্রথমবার লগইন করে নিজের পাসওয়ার্ড বসান। পিন কারও সঙ্গে ভাগ করবেন না।":
+    "Polli Bkash Foundation: "+L(m.name)+", your Member ID is "+m.code+
+    ". Login ID (mobile): "+m.mobile+", temporary PIN: "+pin+
+    ". Set your own password at first login. Do not share this PIN.";
+  return{kind:"member",title:t("slipTitleMember"),file:"login-slip-"+m.code+".pdf",
+    rows:[[t("memberWord"),L(m.name)],[t("memberId"),m.code],
+      [t("loginId"),m.mobile],[t("tempPin"),pin],
+      [t("thBranch"),branchName(m.branch)],[t("thDate"),fmtDate(new Date())]],
+    note:t("slipNoteMember"),sms:sms,smsTo:m.mobile};}
+function staffSlip(st,temp){
+  return{kind:"staff",title:t("slipTitleStaff"),file:"staff-login-slip-"+st.username+".pdf",
+    rows:[[t("thStaff"),L(st.name)],[t("thUsername"),st.username],
+      [t("tempPassword"),temp],[t("thRole"),roleLabel(st.roleKey)],
+      [t("thBranch"),st.branch?branchName(st.branch):t("headOfficeWord")],
+      [t("thDate"),fmtDate(new Date())]],
+    note:t("slipNoteStaff"),sms:null};}
+function showSlip(d){
+  slipData=d;
+  $("slipTitle").textContent=d.title;
+  $("slipBody").innerHTML=
+    '<div style="text-align:center;margin-bottom:10px"><b style="font-size:1.1rem">'+t("orgName")+
+    "</b><br><small>"+esc(d.title)+" · "+t("demoBar").split("—")[0]+"</small></div>"+
+    d.rows.map(function(r){
+      var big=(r[0]===t("tempPin")||r[0]===t("tempPassword"));
+      return '<div class="spec"><span>'+esc(r[0])+"</span><b"+
+        (big?' style="font-size:1.3rem;color:var(--green);letter-spacing:2px"':"")+
+        ">"+esc(r[1])+"</b></div>";}).join("")+
+    '<p style="margin:10px 0 0;font-family:inherit">'+esc(d.note)+"</p>";
+  if(d.sms){
+    $("slipSms").innerHTML="<b>"+esc(t("smsPreviewTitle"))+" SMS → "+esc(d.smsTo)+
+      "</b>"+esc(d.sms);
+    $("slipSms").classList.remove("hidden");
+  }else $("slipSms").classList.add("hidden");
+  $("slipBg").classList.remove("hidden");}
+$("slipClose").addEventListener("click",function(){$("slipBg").classList.add("hidden");});
+$("slipBg").addEventListener("click",function(e){
+  if(e.target===$("slipBg"))$("slipBg").classList.add("hidden");});
+$("slipPrint").addEventListener("click",function(){
+  if(!slipData)return;
+  $("printContent").innerHTML="<h2>"+esc(t("orgName"))+"</h2><h3>"+esc(slipData.title)+
+    '</h3><div class="pmeta">'+esc(fmtDate(new Date()))+" · "+esc(t("demoNote"))+"</div>"+
+    "<table><tbody>"+slipData.rows.map(function(r){
+      return "<tr><td>"+esc(r[0])+"</td><td><b>"+esc(r[1])+"</b></td></tr>";}).join("")+
+    "</tbody></table><p>"+esc(slipData.note)+"</p>";
+  $("printOverlay").classList.remove("hidden");});
+function drawSlipCanvas(d){
+  var W=1754,H=1240,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var x=cv.getContext("2d");
+  var GREEN="#14532d",DEEP="#0d3b21",GOLD="#c98f1b",INK="#22271f",MUT="#5c665c";
+  var FONT='"Hind Siliguri","Noto Sans Bengali",sans-serif';
+  x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
+  x.strokeStyle=GREEN;x.lineWidth=5;x.strokeRect(26,26,W-52,H-52);
+  x.strokeStyle=GOLD;x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);
+  x.fillStyle=GREEN;x.fillRect(40,40,W-80,168);
+  x.fillStyle="#ffffff";x.textAlign="center";
+  x.font="700 62px "+FONT;x.fillText(t("orgName"),W/2,122);
+  x.font="400 30px "+FONT;x.fillStyle="#d7e6da";
+  x.fillText(t("footerAddr")+" · "+t("helpline")+": 09612-345678",W/2,172);
+  x.font="700 40px "+FONT;
+  var tw=x.measureText(d.title).width+90,px=(W-tw)/2,py=238;
+  x.fillStyle="#fbf3df";x.strokeStyle=GOLD;x.lineWidth=3;
+  x.beginPath();
+  if(x.roundRect)x.roundRect(px,py,tw,68,34);else x.rect(px,py,tw,68);
+  x.fill();x.stroke();
+  x.fillStyle=DEEP;x.fillText(d.title,W/2,py+48);
+  var lx=150,vx=760,y=430;
+  d.rows.forEach(function(r){
+    var big=(r[0]===t("tempPin")||r[0]===t("tempPassword"));
+    x.textAlign="left";x.font="600 34px "+FONT;x.fillStyle=MUT;
+    x.fillText(r[0]+":",lx,y);
+    x.font=(big?"700 52px ":"700 38px ")+FONT;
+    x.fillStyle=big?GREEN:INK;
+    x.fillText(r[1],vx,y);
+    y+=big?96:82;});
+  x.font="500 32px "+FONT;x.fillStyle=INK;
+  var words=d.note.split(" "),line="",ly=y+30;
+  words.forEach(function(w){
+    if(x.measureText(line+w).width>W-300){x.fillText(line,lx,ly);ly+=46;line="";}
+    line+=w+" ";});
+  if(line)x.fillText(line,lx,ly);
+  x.textAlign="center";x.font="500 25px "+FONT;x.fillStyle=MUT;
+  x.fillText(t("demoNote"),W/2,H-72);
+  return cv;}
+$("slipPdf").addEventListener("click",function(){
+  if(!slipData)return;
+  var d=slipData;
+  var fontsReady=(document.fonts&&document.fonts.load)?
+    Promise.race([Promise.all([document.fonts.load('700 40px "Hind Siliguri"'),
+      document.fonts.load('500 32px "Hind Siliguri"')]),
+      new Promise(function(r){setTimeout(r,1500);})]).catch(function(){}):
+    Promise.resolve();
+  fontsReady.then(function(){
+    var cv=drawSlipCanvas(d);
+    cv.toBlob(function(blob){
+      if(!blob)return;
+      blob.arrayBuffer().then(function(buf){
+        downloadFile(d.file,new Blob(
+          [pdfFromJpeg(new Uint8Array(buf),cv.width,cv.height)],
+          {type:"application/pdf"}));});
+    },"image/jpeg",0.92);});});
+
 $("adminSide").addEventListener("click",function(e){
   var btn=e.target.closest("[data-panel]");if(!btn)return;
   document.querySelectorAll("#adminSide button").forEach(function(b){b.classList.remove("on");});
@@ -2992,13 +3419,34 @@ $("memberSearch").addEventListener("input",renderAdmin);
 
 $("addMemberForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var name=$("nmName").value.trim();
-  members.push({id:members.length?Math.max.apply(null,members.map(function(m){return m.id;}))+1:1,
-    name:{bn:name,en:name},mobile:$("nmMobile").value.trim(),nid:$("nmNid").value.trim(),
+  var name=$("nmName").value.trim(),mob=$("nmMobile").value.trim();
+  if(!/^01\d{9}$/.test(mob)){toast(t("mobileInvalid"));return;}
+  if(members.some(function(m){return m.mobile===mob;})){toast(t("mobileExists"));return;}
+  memberSeq++;
+  var pin=genPin();
+  var m={id:members.length?Math.max.apply(null,members.map(function(x){return x.id;}))+1:1,
+    code:"PBF-"+new Date().getFullYear()+"-"+("0000"+memberSeq).slice(-5),
+    name:{bn:name,en:name},mobile:mob,nid:$("nmNid").value.trim(),
     addr:{bn:$("nmAddress").value.trim(),en:$("nmAddress").value.trim()},
     guarantor:{bn:$("nmGuarantor").value.trim(),en:$("nmGuarantor").value.trim()},
-    branch:$("nmBranch").value,savings:0});
+    branch:$("nmBranch").value,savings:0,password:pin,mustChange:true};
+  members.push(m);
   e.target.reset();renderAdmin();toast(t("toastMemberAdded"));
+  showSlip(memberSlip(m,pin));
+});
+$("addStaffForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("nsName").value.trim(),mob=$("nsMobile").value.trim();
+  if(mob&&!/^01\d{9}$/.test(mob)){toast(t("mobileInvalid"));return;}
+  staffSeq++;
+  var temp=genTempPass(),role=$("nsRole").value;
+  var st={name:{bn:name,en:name},roleKey:role,branch:$("nsBranch").value,
+    perm:role==="manager"?"full":"entry",
+    username:"STF-"+("00"+staffSeq).slice(-3),
+    password:temp,active:true,mustChange:true,mobile:mob};
+  staffList.push(st);
+  e.target.reset();renderAdmin();toast(t("toastStaffAdded"));
+  showSlip(staffSlip(st,temp));
 });
 $("addLoanForm").addEventListener("submit",function(e){
   e.preventDefault();
